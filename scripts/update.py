@@ -23,6 +23,18 @@ MARKETS = {
     "EURJPY": ["EURJPY=X"],
 }
 
+# 個別株（キー: Yahooシンボル）。ipo: 今年上場した銘柄の公開価格（上場来の計算用）
+STOCKS = {
+    "NVDA": "NVDA", "AVGO": "AVGO", "AMD": "AMD", "INTC": "INTC",
+    "MSFT": "MSFT", "PLTR": "PLTR", "ANT": "ANT",
+    "GOOGL": "GOOGL", "META": "META", "AMZN": "AMZN", "NFLX": "NFLX",
+    "AAPL": "AAPL", "TSLA": "TSLA", "SPCX": "SPCX",
+    "6857": "6857.T", "285A": "285A.T", "6758": "6758.T", "6701": "6701.T",
+    "4755": "4755.T", "7203": "7203.T", "9983": "9983.T", "4661": "4661.T",
+    "TSM": "TSM", "005930": "005930.KS", "ASML": "ASML",
+}
+IPO = {"ANT": [83.0, "2026/11/19"], "SPCX": [135.0, "2026/06/12"]}
+
 WINDOW = {"USDJPY": 365, "EURJPY": 365}   # 為替は直近1年の高値
 
 # TOPIX は Yahoo に指数がないため別途取得（2025年末・最高値は公表値）
@@ -74,6 +86,11 @@ r4 = lambda x: None if x is None else round(x, 6)
 
 # ---------- Yahoo Finance 日足 ----------
 def yahoo(sym):
+    series, price, pdate, _ = yahoo_meta(sym)
+    return series, price, pdate
+
+
+def yahoo_meta(sym):
     url = ("https://query2.finance.yahoo.com/v8/finance/chart/" + urllib.parse.quote(sym)
            + f"?period1=0&period2={int(time.time())}&interval=1d&includePrePost=false&events=div%2Csplit")
     j = json.loads(get(url))
@@ -113,7 +130,7 @@ def yahoo(sym):
     price = meta.get("regularMarketPrice") or series[-1][1]
     ptime = meta.get("regularMarketTime")
     pdate = (datetime.datetime.fromtimestamp(ptime, datetime.timezone.utc) + off).date() if ptime else series[-1][0]
-    return series, float(price), pdate
+    return series, float(price), pdate, meta
 
 
 def stats(series, price, pdate, window_days=None):
@@ -274,6 +291,34 @@ def main():
     except Exception as e:
         print(f"[market] TOPIX: ERROR {e}")
         out["markets"]["TOPIX"] = old.get("markets", {}).get("TOPIX", {})
+
+    # 個別株
+    out["stocks"] = {}
+    for key, sym in STOCKS.items():
+        try:
+            series, price, pdate, meta = yahoo_meta(sym)
+            st = stats(series, price, pdate)
+            prevs = [c for d, c in series if d < pdate]
+            prev = prevs[-1] if prevs else None
+            st.update({
+                "symbol": sym, "currency": meta.get("currency"),
+                "change": round(price - prev, 4) if prev else None,
+                "pct": r4(price / prev - 1) if prev else None,
+                "time": (datetime.datetime.fromtimestamp(meta["regularMarketTime"], datetime.timezone.utc)
+                         .strftime("%Y-%m-%dT%H:%M:%SZ") if meta.get("regularMarketTime") else None),
+            })
+            if key in IPO:
+                ipo_p, ipo_d = IPO[key]
+                st["listed"] = ipo_d
+                st["sinceIpo"] = r4(price / ipo_p - 1)
+                if parse_date(ipo_d).year == pdate.year:
+                    st["ytd"] = None   # 今年上場のため年初来はなし（上場来を表示）
+            out["stocks"][key] = st
+            print(f"[stock] {key} {sym}: price={price} ytd={st['ytd']} ath={st['ath']} {st['athDate']}")
+        except Exception as e:
+            print(f"[stock] {key} {sym}: ERROR {e}")
+            out["stocks"][key] = old.get("stocks", {}).get(key, {})
+        time.sleep(0.5)
 
     # 投信
     for code, info in FUNDS.items():
