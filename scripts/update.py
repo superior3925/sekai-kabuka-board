@@ -47,7 +47,7 @@ FUNDS = {
                  "seed_ath": [45727, "2026/08/14"], "seed_ybase": [39535, "2025/12/30"]},
     "9I314241": {"name": "楽天・プラス・NASDAQ-100インデックス・ファンド", "isin": "JP90C000QF22", "src": ["minkabu"],
                  "seed_ath": [19877, "2026/10/07"], "seed_ybase": [16017, "2025/12/30"]},
-    "AY311247": {"name": "auAMレバレッジNASDAQ100為替ヘッジ無し", "isin": None, "src": ["minkabu"],
+    "AY311247": {"name": "auAMレバレッジNASDAQ100為替ヘッジ無し", "isin": "JP90C000QZ77", "src": ["minkabu"],
                  "seed_ath": [22784, "2026/10/07"], "seed_ybase": [16087, "2025/12/30"]},
 }
 
@@ -158,7 +158,28 @@ def stats(series, price, pdate, window_days=None):
     }
 
 
+def chart(series, price, pdate, days=365):
+    """カードの1年チャート用: 直近1年の終値（有効数字5桁）"""
+    pts = [(d, c) for d, c in series if d > pdate - datetime.timedelta(days=days) and d < pdate]
+    pts.append((pdate, price))
+    if len(pts) < 2:
+        return None
+    return {"from": ymd(pts[0][0]), "to": ymd(pts[-1][0]),
+            "c": [float(f"{c:.5g}") for _, c in pts]}
+
+
 # ---------- 投信 ----------
+def toushin(isin, code):
+    """投信総合検索ライブラリーの基準価額CSV（設定来の全日足）"""
+    t = get(f"https://toushin-lib.fwg.ne.jp/FdsWeb/FDST030000/csv-file-download?isinCd={isin}&associFundCd={code}")
+    out = []
+    for y, mo, d, v in re.findall(r"(\d{4})年(\d{2})月(\d{2})日,(\d+)", t):
+        out.append((datetime.date(int(y), int(mo), int(d)), float(v)))
+    if len(out) < 20:
+        raise ValueError("toushin-lib: too few rows")
+    return sorted(out)
+
+
 def monex(code):
     t = text_of(get(f"https://fund.monex.co.jp/detail/{code}"))
     m = re.search(r"基準価額 ?([\d,]+) ?円? ?\( ?基準日 ?: ?(\d{4})年(\d{1,2})月(\d{1,2})日 ?\) ?(?:前日比 ?:? ?)?([+-]?[\d,]+) ?円? ?\( ?([+-]?[\d.]+) ?%", t)
@@ -284,7 +305,9 @@ def main():
         done = False
         for sym in syms:
             try:
-                s = stats(*yahoo(sym), window_days=WINDOW.get(key))
+                series, price, pdate = yahoo(sym)
+                s = stats(series, price, pdate, window_days=WINDOW.get(key))
+                s["chart"] = chart(series, price, pdate)
                 if WINDOW.get(key):
                     s["window"] = WINDOW[key]
                 s["symbol"] = sym
@@ -304,8 +327,16 @@ def main():
 
     # TOPIX
     try:
-        out["markets"]["TOPIX"] = topix(old.get("markets", {}).get("TOPIX", {}))
-        print(f"[market] TOPIX: {out['markets']['TOPIX']}")
+        tp = topix(old.get("markets", {}).get("TOPIX", {}))
+        out["markets"]["TOPIX"] = tp
+        print(f"[market] TOPIX: {tp}")
+        # チャート: TOPIX連動ETF(1306)の日足を、最新のTOPIXに合わせて倍率換算（形は指数とほぼ同じ）
+        try:
+            s1306, p1306, _ = yahoo("1306.T")
+            k = tp["price"] / p1306
+            tp["chart"] = chart([(d, c * k) for d, c in s1306], tp["price"], parse_date(tp["asof"]))
+        except Exception as e:
+            print(f"[market] TOPIX chart: ERROR {e}")
     except Exception as e:
         print(f"[market] TOPIX: ERROR {e}")
         out["markets"]["TOPIX"] = old.get("markets", {}).get("TOPIX", {})
@@ -316,7 +347,8 @@ def main():
         try:
             series, price, pdate, meta = yahoo_meta(sym)
             st = stats(series, price, pdate)
-            prevs = [c for d, c in series if d < pdate]
+            st["chart"] = chart(series, price, pdate)
+            prevs =[c for d, c in series if d < pdate]
             prev = prevs[-1] if prevs else None
             st.update({
                 "symbol": sym, "currency": meta.get("currency"),
@@ -375,7 +407,16 @@ def main():
                 v, d = rakuten_ath(info["isin"]); cands.append((v, d)); print(f"[fund] {code} rakuten ath {v} {d}")
             except Exception as e:
                 print(f"[fund] {code} rakuten: ERROR {e}")
-        hist = []  # マネックスはGitHubからの接続を拒否、Yahooは国内投信の日足なし
+        # 設定来の日足（投信総合検索ライブラリー）: 最高値・年初来の基準・チャートに使う
+        hist = []
+        if info.get("isin"):
+            try:
+                hist = toushin(info["isin"], code)
+                print(f"[fund] {code} toushin-lib: {len(hist)} rows, last {hist[-1]}")
+                hmax = max(hist, key=lambda p: (p[1], -p[0].toordinal()))
+                cands.append((hmax[1], hmax[0]))
+            except Exception as e:
+                print(f"[fund] {code} toushin-lib: ERROR {e}")
         athv, athd = max(cands, key=lambda c: (c[0], -c[1].toordinal()))
 
         # 年初来の基準: 前年最終営業日の基準価額
@@ -400,15 +441,26 @@ def main():
             "ybase": ybase[0] if ybase else None, "ybaseDate": ymd(ybase[1]) if ybase else None,
             "lastNav": nav, "lastNavDate": ymd(date),
         }
+        if hist:
+            rec["chart"] = chart(hist, nav, date)
+        elif prev.get("chart"):
+            # 日足が取れないときは前回のチャートに今回の値を足す
+            c = dict(prev["chart"])
+            if c.get("to") != ymd(date):
+                c["c"] = (c["c"] + [nav])[-260:]
+                c["to"] = ymd(date)
+            rec["chart"] = c
         for k in ("nav", "change", "ath", "ybase", "lastNav"):
             if isinstance(rec[k], float) and rec[k].is_integer():
                 rec[k] = int(rec[k])
         out["funds"][code] = rec
         print(f"[fund] {code}: {rec}")
 
+    text = json.dumps(out, ensure_ascii=False, indent=1)
+    # チャートの数値配列は1行にまとめる（ファイルの行数を抑える）
+    text = re.sub(r"\[\s*([-\d.eE,\s]+?)\s*\]", lambda m: "[" + "".join(m[1].split()) + "]", text)
     with open("data.json", "w", encoding="utf-8") as f:
-        json.dump(out, f, ensure_ascii=False, indent=1)
-        f.write("\n")
+        f.write(text + "\n")
 
 
 if __name__ == "__main__":
