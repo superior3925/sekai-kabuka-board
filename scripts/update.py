@@ -15,7 +15,7 @@ MARKETS = {
     "NDX":    ["^NDX"],
     "QLD":    ["QLD"],
     "TQQQ":   ["TQQQ"],
-    "TOPIX":  ["^TOPX", "998405.T"],
+    "TOPIX":  ["1306.T"],   # Yahoo に TOPIX 指数がないため TOPIX連動ETF(1306)で代用
     "N225":   ["^N225"],
     "GOLD":   ["GC=F"],
     "WTI":    ["CL=F"],
@@ -25,14 +25,14 @@ MARKETS = {
 }
 
 FUNDS = {
-    "0331418A": {"name": "eMAXIS Slim 全世界株式(オール・カントリー)", "isin": "JP90C000H1T1", "src": ["monex", "minkabu"],
-                 "seed_ath": [39019, "2026/08/14"]},
-    "03311187": {"name": "eMAXIS Slim 米国株式(S&P500)", "isin": "JP90C000GKC6", "src": ["monex", "minkabu"],
-                 "seed_ath": [45727, "2026/08/14"]},
+    "0331418A": {"name": "eMAXIS Slim 全世界株式(オール・カントリー)", "isin": "JP90C000H1T1", "src": ["minkabu"],
+                 "seed_ath": [39019, "2026/08/14"], "seed_ybase": None},
+    "03311187": {"name": "eMAXIS Slim 米国株式(S&P500)", "isin": "JP90C000GKC6", "src": ["minkabu"],
+                 "seed_ath": [45727, "2026/08/14"], "seed_ybase": None},
     "9I314241": {"name": "楽天・プラス・NASDAQ-100インデックス・ファンド", "isin": "JP90C000QF22", "src": ["minkabu"],
-                 "seed_ath": [19877, "2026/10/07"]},
-    "AY311247": {"name": "auAMレバレッジNASDAQ100為替ヘッジ無し", "isin": None, "src": ["monex", "minkabu"],
-                 "seed_ath": [22784, "2026/10/07"]},
+                 "seed_ath": [19877, "2026/10/07"], "seed_ybase": None},
+    "AY311247": {"name": "auAMレバレッジNASDAQ100為替ヘッジ無し", "isin": None, "src": ["minkabu"],
+                 "seed_ath": [22784, "2026/10/07"], "seed_ybase": None},
 }
 
 
@@ -165,6 +165,8 @@ def main():
             try:
                 s = stats(*yahoo(sym))
                 s["symbol"] = sym
+                if key == "TOPIX":
+                    s["proxy"] = "1306"
                 out["markets"][key] = s
                 print(f"[market] {key} {sym}: {s}")
                 done = True
@@ -214,17 +216,7 @@ def main():
                 v, d = rakuten_ath(info["isin"]); cands.append((v, d)); print(f"[fund] {code} rakuten ath {v} {d}")
             except Exception as e:
                 print(f"[fund] {code} rakuten: ERROR {e}")
-        hist = []
-        try:
-            hist = monex_list(code); print(f"[fund] {code} monex list: {len(hist)} rows")
-        except Exception as e:
-            print(f"[fund] {code} monex list: ERROR {e}")
-        try:
-            ys, _, _ = yahoo(code + ".T"); print(f"[fund] {code} yahoo: {len(ys)} rows, last {ys[-1]}")
-            hist += ys
-        except Exception as e:
-            print(f"[fund] {code} yahoo: ERROR {e}")
-        cands += [(v, d) for d, v in hist]
+        hist = []  # マネックスはGitHubからの接続を拒否、Yahooは国内投信の日足なし
         athv, athd = max(cands, key=lambda c: (c[0], -c[1].toordinal()))
 
         # 年初来の基準: 前年最終営業日の基準価額
@@ -233,6 +225,8 @@ def main():
         if prevyear:
             d, v = max(prevyear)
             ybase = (v, d)
+        elif info.get("seed_ybase") and parse_date(info["seed_ybase"][1]).year == date.year - 1:
+            ybase = (info["seed_ybase"][0], parse_date(info["seed_ybase"][1]))
         elif prev.get("ybase") and prev.get("ybaseDate") and parse_date(prev["ybaseDate"]).year == date.year - 1:
             ybase = (prev["ybase"], parse_date(prev["ybaseDate"]))
         elif prev.get("lastNavDate") and parse_date(prev["lastNavDate"]).year == date.year - 1:
