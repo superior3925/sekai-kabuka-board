@@ -1,0 +1,9 @@
+{
+  "updated": "2026-11-28T12:30:00Z",
+  "funds": {
+    "0331418A": {"name": "eMAXIS Slim 全世界株式(オール・カントリー)", "nav": 35610, "change": 246, "pct": 0.70, "date": "2026/11/27", "source": "monex"},
+    "03311187": {"name": "eMAXIS Slim 米国株式(S&P500)", "nav": 42219, "change": 90, "pct": 0.21, "date": "2026/11/27", "source": "monex"},
+    "9I314241": {"name": "楽天・プラス・NASDAQ-100インデックス・ファンド", "nav": 16685, "change": 36, "pct": 0.22, "date": "2026/11/27", "source": "minkabu"},
+    "AY311247": {"name": "auAMレバレッジNASDAQ100為替ヘッジ無し", "nav": 15647, "change": 33, "pct": 0.21, "date": "2026/11/27", "source": "monex"}
+  }
+}

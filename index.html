@@ -12,18 +12,17 @@
 <style>
 /*
 VOICE: 新聞の相場欄。静かで正確、数字が主役
-IDEA: 朝刊のマーケット面。地域ごとの小さなチャートが格子に並ぶ
-PICTURE: 開いた瞬間に主要指数のミニチャート格子が画面の半分を占める
-COLOUR and TYPE: 白地・墨 #121212・赤タブ #e3120b・スレート #2e6f8e / 夜は #10191e。見出しは Source Serif 4、本文は Noto Sans JP
-LAYOUT: 上に赤タブと見出し、ティッカー帯、地域タブ、カード格子（スマホ2列→PC4列）
+IDEA: 朝刊の「主要指標」欄。指数と、それに連動する投信が隣り合う
+PICTURE: 開いてすぐ、16銘柄の現在値・前日比・変化率が縦に並ぶ
+COLOUR and TYPE: 白地・墨 #121212・赤タブ #e3120b・スレート #2e6f8e / 夜は #10191e。見出し Source Serif 4、本文 Noto Sans JP
+LAYOUT: 赤タブと見出し、市場の開閉、カード格子（スマホ1列→PC3列）
 */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e9eef1);--sub:light-dark(#5b6670,#9aa8b2);--rule:light-dark(#d9e1e6,#25343c);--panel:light-dark(#e3ecf0,#17242b);--red:#e3120b;--slate:light-dark(#2e6f8e,#7fb4cf)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e9eef1);--sub:light-dark(#5b6670,#9aa8b2);--rule:light-dark(#d9e1e6,#25343c);--panel:light-dark(#e3ecf0,#17242b);--red:#e3120b;--slate:light-dark(#2e6f8e,#7fb4cf);--up:light-dark(#0b8a55,#3cc68a);--down:light-dark(#d12b2b,#ff6b6b)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
 a{color:var(--slate)}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,12px)}
-header{padding-top:0}
-.tab{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:13px;padding:6px 12px 5px;letter-spacing:.02em}
+.tab{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:13px;padding:6px 12px 5px}
 .head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;padding:14px 0 12px;border-bottom:2px solid var(--ink)}
 h1{font:600 clamp(28px,5vw,44px)/1.05 "Source Serif 4","Noto Sans JP",serif;margin:0;text-wrap:balance}
 .meta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:13px;color:var(--sub)}
@@ -31,37 +30,27 @@ h1{font:600 clamp(28px,5vw,44px)/1.05 "Source Serif 4","Noto Sans JP",serif;marg
 .pill{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--rule);border-radius:99px;padding:2px 9px;white-space:nowrap;font-size:13px;color:var(--ink)}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--sub)}
 .pill.open .dot{background:#1a9e5a}
-button{font:inherit;color:inherit}
-.btn{min-height:44px;padding:0 14px;border:1px solid var(--ink);background:transparent;border-radius:4px;cursor:pointer;font-size:14px;font-weight:500}
-.btn:focus-visible,.nav button:focus-visible,.seg button:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
-.ticker{border-bottom:1px solid var(--rule);min-height:46px}
-.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
-.bar .wrap{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-block:6px}
-.nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1 1 auto}
-.nav::-webkit-scrollbar{display:none}
-.nav button{flex:none;min-height:40px;padding:0 12px;border:0;background:transparent;border-bottom:3px solid transparent;cursor:pointer;font-size:15px;font-weight:500;color:var(--sub)}
-.nav button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--red)}
-.seg{display:flex;border:1px solid var(--rule);border-radius:4px;overflow:hidden;flex:none}
-.seg button{min-height:36px;min-width:46px;border:0;background:transparent;cursor:pointer;font-size:13px;color:var(--sub)}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-section{padding:22px 0 6px}
-h2{font:600 22px/1.2 "Source Serif 4","Noto Sans JP",serif;margin:0 0 12px;display:flex;align-items:baseline;gap:10px}
-h2 small{font:400 13px "Noto Sans JP",sans-serif;color:var(--sub)}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule)}
-.card{background:var(--bg);height:212px;position:relative}
-.card .lb{position:absolute;top:0;left:0;right:0;height:26px;padding:5px 10px 0;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.card .wb{position:absolute;top:24px;left:0;right:0;bottom:0}
-.card .ph{position:absolute;inset:0;display:grid;place-items:center;color:var(--sub);font-size:13px;padding:8px;text-align:center}
-.card .tradingview-widget-container{position:absolute;inset:0}
-.quotes{background:var(--panel);padding:2px;border-radius:2px}
-.quotes .box{background:var(--bg);height:560px;position:relative}
-.note{font-size:13px;color:var(--sub);padding:18px 0 28px;border-top:1px solid var(--rule);margin-top:26px}
-.tradingview-widget-copyright{font-size:11px!important;line-height:1.2!important;position:absolute;bottom:2px;right:6px}
-.tradingview-widget-copyright a{color:var(--sub)!important}
-.hide{display:none}
+.btn{font:inherit;color:inherit;min-height:44px;padding:0 14px;border:1px solid var(--ink);background:transparent;border-radius:4px;cursor:pointer;font-size:14px;font-weight:500}
+.btn:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin:20px 0 0}
+.card{background:var(--bg);position:relative;min-height:150px;padding:10px 12px 8px}
+.lb{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;line-height:1.3;min-height:22px}
+.tag{flex:none;font-size:11px;font-weight:500;padding:1px 6px;border-radius:3px;background:var(--panel);color:var(--sub)}
+.tag.fund{background:var(--slate);color:var(--bg)}
+.wb{position:relative;height:112px;margin:2px -12px 0}
+.wb .tradingview-widget-container{position:absolute;inset:0}
+.ph{position:absolute;inset:0;display:grid;place-items:center;color:var(--sub);font-size:13px}
+.fund-body{padding-top:14px}
+.px{font:600 clamp(26px,3vw,30px)/1.1 "Source Serif 4","Noto Sans JP",serif;white-space:nowrap}
+.px small{font:500 13px "Noto Sans JP",sans-serif;color:var(--sub);margin-left:3px}
+.chg{margin-top:6px;font-size:16px;font-weight:500;white-space:nowrap}
+.chg.up{color:var(--up)}.chg.down{color:var(--down)}
+.asof{margin-top:6px;font-size:13px;color:var(--sub)}
+.note{font-size:13px;color:var(--sub);padding:18px 0 28px;margin-top:20px;border-top:1px solid var(--rule)}
+.note p{margin:0 0 6px}
+.tradingview-widget-copyright{display:none}
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.card{height:196px}.head{padding-top:10px}.quotes .box{height:520px}.seg{display:none}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.card{min-height:0}.head{padding-top:10px}}
 </style>
 </head>
 <body>
@@ -76,119 +65,100 @@ h2 small{font:400 13px "Noto Sans JP",sans-serif;color:var(--sub)}
     </div>
   </div>
 </header>
-<div class="ticker" id="ticker"></div>
-<div class="bar">
-  <div class="wrap">
-    <div class="nav" id="nav" role="toolbar" aria-label="地域"></div>
-    <div class="seg" id="seg" role="group" aria-label="チャート期間"></div>
+<main class="wrap">
+  <div class="grid" id="grid"></div>
+  <div class="note">
+    <p>市場の値は <a href="https://jp.tradingview.com/" rel="noopener">TradingView</a> の無料ウィジェットから、ページを開くたびに取得しています。S&amp;P 500・NASDAQ100はほぼ24時間取引されるCFDの値、TOPIX・日経平均は大阪取引所の先物（夜間取引を含む）の値です。ETFは米国の取引時間外は直近の終値です。一部は15〜20分遅れることがあります。</p>
+    <p>投信の基準価額は1日1回の公表値で、マネックス証券・みんかぶの掲載値を自動取得しています（夕方〜夜と朝に更新）。前日比は前営業日の基準価額との差です。</p>
+    <p id="fundsMeta"></p>
   </div>
-</div>
-<main class="wrap" id="main"></main>
-<div class="wrap">
-  <section id="list">
-    <h2>一覧で見る <small>タブで切替・行をタップで詳細</small></h2>
-    <div class="quotes"><div class="box" id="quotes"></div></div>
-  </section>
-  <p class="note">相場データとチャートは <a href="https://jp.tradingview.com/" rel="noopener">TradingView</a> の無料ウィジェットから、ページを開くたびに取得しています。指数・先物の一部は取引所の規定により15〜20分程度遅れる場合があります。開場表示は祝日を考慮しない目安です。投資判断はご自身でお願いします。</p>
-</div>
+</main>
 <script>
 {
-const SECTIONS=[
-  {id:"jp",name:"日本",note:"日経・TOPIXは大阪取引所の先物",items:[["OSE:NK2251!","日経225先物"],["OANDA:JP225YJPY","日経225(CFD)"],["OSE:TOPIX1!","TOPIX先物"],["FX:USDJPY","ドル円"],["AMEX:EWJ","日本株ETF(米国上場)"],["NYSE:TM","トヨタ(米ADR)"],["NYSE:SONY","ソニー(米ADR)"],["NYSE:MUFG","三菱UFJ(米ADR)"]]},
-  {id:"us",name:"米国",items:[["FOREXCOM:DJI","NYダウ"],["FOREXCOM:SPXUSD","S&P 500"],["FOREXCOM:NSXUSD","ナスダック100"],["OANDA:US2000USD","ラッセル2000"],["CAPITALCOM:VIX","VIX恐怖指数"],["CAPITALCOM:DXY","ドル指数"],["NASDAQ:NVDA","エヌビディア"],["NASDAQ:AAPL","アップル"]]},
-  {id:"eu",name:"欧州",items:[["FOREXCOM:GER40","ドイツ DAX"],["FOREXCOM:UKXGBP","英国 FTSE100"],["OANDA:FR40EUR","フランス CAC40"],["OANDA:EU50EUR","ユーロ・ストックス50"],["FX:EURJPY","ユーロ円"],["FX:GBPJPY","ポンド円"],["FX:EURUSD","ユーロドル"],["AMEX:VGK","欧州株ETF"]]},
-  {id:"as",name:"アジア・新興国",items:[["OANDA:HK33HKD","香港 ハンセン"],["OANDA:CN50USD","中国 A50"],["AMEX:EWT","台湾株ETF"],["AMEX:EWY","韓国株ETF"],["BATS:INDA","インド株ETF"],["OANDA:SG30SGD","シンガポール"],["OANDA:AU200AUD","豪州 ASX200"],["BMFBOVESPA:IBOV","ブラジル ボベスパ"]]},
-  {id:"fx",name:"為替",items:[["FX:USDJPY","ドル円"],["FX:EURJPY","ユーロ円"],["FX:GBPJPY","ポンド円"],["FX:AUDJPY","豪ドル円"],["FX:NZDJPY","NZドル円"],["FX:CADJPY","カナダドル円"],["FX:CHFJPY","スイスフラン円"],["FX_IDC:CNYJPY","人民元円"],["FX_IDC:MXNJPY","メキシコペソ円"],["OANDA:ZARJPY","南アランド円"],["FX:EURUSD","ユーロドル"],["FX:GBPUSD","ポンドドル"]]},
-  {id:"cm",name:"商品",items:[["OANDA:XAUUSD","金"],["OANDA:XAGUSD","銀"],["OANDA:XPTUSD","プラチナ"],["OANDA:WTICOUSD","WTI原油"],["OANDA:BCOUSD","ブレント原油"],["OANDA:NATGASUSD","天然ガス"],["OANDA:XCUUSD","銅"],["OANDA:CORNUSD","トウモロコシ"]]},
-  {id:"bd",name:"債券",note:"米国上場ETFの価格。価格↑＝利回り↓",items:[["NASDAQ:SHY","米短期債(1-3年)"],["NASDAQ:IEF","米中期債(7-10年)"],["NASDAQ:TLT","米長期債(20年超)"],["AMEX:LQD","米投資適格社債"]]},
-  {id:"cr",name:"暗号資産",items:[["BITSTAMP:BTCUSD","ビットコイン(ドル)"],["BITFLYER:BTCJPY","ビットコイン(円)"],["BITSTAMP:ETHUSD","イーサリアム(ドル)"],["BITFLYER:ETHJPY","イーサリアム(円)"],["COINBASE:SOLUSD","ソラナ"],["BITSTAMP:XRPUSD","XRP"],["CRYPTOCAP:TOTAL","暗号資産 時価総額"],["CRYPTOCAP:BTC.D","BTCドミナンス"]]}
+const ITEMS=[
+  {s:"NASDAQ:ACWI",n:"ACWI",t:"全世界株ETF"},
+  {f:"0331418A",n:"eMAXIS Slim 全世界株式(オール・カントリー)"},
+  {s:"FOREXCOM:SPXUSD",n:"S&P 500",t:"CFD"},
+  {f:"03311187",n:"eMAXIS Slim 米国株式(S&P500)"},
+  {s:"FOREXCOM:NSXUSD",n:"NASDAQ100",t:"CFD"},
+  {f:"9I314241",n:"楽天・プラス・NASDAQ-100"},
+  {s:"AMEX:QLD",n:"QLD",t:"NASDAQ100 2倍ETF"},
+  {f:"AY311247",n:"auAMレバレッジNASDAQ100 為替ヘッジ無し"},
+  {s:"NASDAQ:TQQQ",n:"TQQQ",t:"NASDAQ100 3倍ETF"},
+  {s:"OSE:TOPIX1!",n:"TOPIX",t:"先物"},
+  {s:"OSE:NK2251!",n:"日経平均",t:"先物"},
+  {s:"OANDA:XAUUSD",n:"ゴールド",t:"ドル/oz"},
+  {s:"OANDA:WTICOUSD",n:"WTI原油",t:"ドル/bbl"},
+  {s:"BITSTAMP:BTCUSD",n:"ビットコイン",t:"ドル"},
+  {s:"FX:USDJPY",n:"ドル円"},
+  {s:"FX:EURJPY",n:"ユーロ円"}
 ];
-const RANGES=[["1D","1日"],["1M","1月"],["12M","1年"],["60M","5年"]];
-const BASE="https://s3.tradingview.com/external-embedding/embed-widget-";
+const FUNDS_URLS=["https://raw.githubusercontent.com/superior3925/sekai-kabuka-board/main/funds.json","funds.json"];
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const dark=()=>matchMedia("(prefers-color-scheme: dark)").matches;
-const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-let range=store.get("range")||"1D";
-let region=store.get("region")||"all";
+const grid=document.getElementById("grid");
 
-function widget(el,name,cfg){
+grid.innerHTML=ITEMS.map((it,i)=>`<div class="card" id="c${i}">
+  <div class="lb"><span>${esc(it.n)}</span>${it.f?'<span class="tag fund">投信</span>':it.t?`<span class="tag">${esc(it.t)}</span>`:""}</div>
+  ${it.f?`<div class="fund-body" data-f="${esc(it.f)}"><div class="px">—</div><div class="chg">&nbsp;</div><div class="asof">取得中…</div></div>`:`<div class="wb" data-s="${esc(it.s)}"><div class="ph">読込中…</div></div>`}
+</div>`).join("");
+
+// TradingView single-quote: 1銘柄ずつ順番に読み込む
+const boxes=[...grid.querySelectorAll(".wb")];
+let q=[],busy=false;
+function pump(){if(busy)return;const el=q.shift();if(!el)return;busy=true;draw(el);setTimeout(()=>{busy=false;pump()},150)}
+function draw(el){
   el.innerHTML="";
   const c=document.createElement("div");c.className="tradingview-widget-container";
-  const w=document.createElement("div");w.className="tradingview-widget-container__widget";
-  c.appendChild(w);
-  const s=document.createElement("script");s.src=BASE+name+".js";s.async=true;s.type="text/javascript";
-  s.text=JSON.stringify(cfg);
+  const w=document.createElement("div");w.className="tradingview-widget-container__widget";c.appendChild(w);
+  const s=document.createElement("script");s.src="https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js";s.async=true;
+  s.text=JSON.stringify({symbol:el.dataset.s,width:"100%",isTransparent:true,colorTheme:dark()?"dark":"light",locale:"ja",largeChartUrl:""});
   c.appendChild(s);el.appendChild(c);
 }
-let q=[],busy=false;
-function pump(){if(busy)return;const el=q.shift();if(!el)return;busy=true;draw(el);setTimeout(()=>{busy=false;pump()},250)}
-function mini(el){el.dataset.done=range;if(!q.includes(el))q.push(el);pump()}
-function draw(el){
-  widget(el.querySelector(".wb"),"mini-symbol-overview",{symbol:el.dataset.s,width:"100%",height:"100%",locale:"ja",dateRange:range,colorTheme:dark()?"dark":"light",isTransparent:true,autosize:true,largeChartUrl:"",chartOnly:false,noTimeScale:false});
+function loadQuotes(){q=[...boxes];busy=false;pump()}
+
+// 投信の基準価額
+const fmt=(n,d=0)=>Number(n).toLocaleString("ja-JP",{minimumFractionDigits:d,maximumFractionDigits:d});
+async function loadFunds(){
+  let data=null;
+  for(const u of FUNDS_URLS){
+    try{const r=await fetch(u+"?t="+Date.now(),{cache:"no-store"});if(r.ok){data=await r.json();break}}catch(e){}
+  }
+  for(const el of grid.querySelectorAll(".fund-body")){
+    const f=data&&data.funds&&data.funds[el.dataset.f];
+    const px=el.querySelector(".px"),chg=el.querySelector(".chg"),asof=el.querySelector(".asof");
+    if(!f||f.nav==null){px.textContent="—";chg.innerHTML="&nbsp;";asof.textContent="基準価額を取得できませんでした";continue}
+    px.textContent=fmt(f.nav);px.insertAdjacentHTML("beforeend","<small>円</small>");
+    const c=Number(f.change),p=Number(f.pct);
+    chg.className="chg "+(c>0?"up":c<0?"down":"");
+    chg.textContent=`${c>0?"+":""}${fmt(c)}円（${p>0?"+":""}${fmt(p,2)}%）`;
+    asof.textContent=`基準日 ${f.date}`;
+  }
+  const m=document.getElementById("fundsMeta");
+  if(data&&data.updated){
+    const t=new Intl.DateTimeFormat("ja-JP",{timeZone:"Asia/Tokyo",month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"}).format(new Date(data.updated));
+    m.textContent=`投信データの最終取得：${t}`;
+  }
 }
-const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-
-const main=document.getElementById("main");
-main.innerHTML=SECTIONS.map(s=>`<section data-r="${s.id}"><h2>${esc(s.name)}${s.note?` <small>${esc(s.note)}</small>`:""}</h2><div class="grid">${s.items.map(([sym,label])=>`<div class="card" data-s="${esc(sym)}"><div class="lb">${esc(label)}</div><div class="wb"><div class="ph">読込中…</div></div></div>`).join("")}</div></section>`).join("");
-
-const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){const el=e.target;if(el.dataset.done!==range)mini(el)}}},{rootMargin:"300px 0px"});
-const cards=[...main.querySelectorAll(".card")];
-cards.forEach(c=>io.observe(c));
-
-const nav=document.getElementById("nav");
-nav.innerHTML=[["all","すべて"],...SECTIONS.map(s=>[s.id,s.name])].map(([id,n])=>`<button type="button" data-id="${id}">${esc(n)}</button>`).join("");
-function showRegion(){
-  for(const b of nav.children)b.setAttribute("aria-pressed",b.dataset.id===region);
-  for(const s of main.children)s.classList.toggle("hide",region!=="all"&&s.dataset.r!==region);
-}
-nav.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;region=b.dataset.id;store.set("region",region);showRegion();main.scrollIntoView({block:"start"});window.scrollBy(0,-60)});
-showRegion();
-
-const seg=document.getElementById("seg");
-seg.innerHTML=RANGES.map(([v,n])=>`<button type="button" data-v="${v}">${n}</button>`).join("");
-function showRange(){for(const b of seg.children)b.setAttribute("aria-pressed",b.dataset.v===range)}
-seg.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;range=b.dataset.v;store.set("range",range);showRange();
-  for(const c of cards){const r=c.getBoundingClientRect();if(r.bottom>-300&&r.top<innerHeight+300&&!c.closest(".hide"))mini(c);}});
-showRange();
-
-function ticker(){
-  widget(document.getElementById("ticker"),"ticker-tape",{symbols:[
-    {proName:"OSE:NK2251!",title:"日経先物"},{proName:"FOREXCOM:DJI",title:"NYダウ"},{proName:"FOREXCOM:SPXUSD",title:"S&P 500"},{proName:"FOREXCOM:NSXUSD",title:"ナスダック100"},{proName:"FX:USDJPY",title:"ドル円"},{proName:"FX:EURJPY",title:"ユーロ円"},{proName:"CAPITALCOM:VIX",title:"VIX"},{proName:"OANDA:XAUUSD",title:"金"},{proName:"OANDA:WTICOUSD",title:"WTI原油"},{proName:"BITSTAMP:BTCUSD",title:"ビットコイン"}],
-    showSymbolLogo:false,isTransparent:true,displayMode:"adaptive",colorTheme:dark()?"dark":"light",locale:"ja"});
-}
-function quotes(){
-  widget(document.getElementById("quotes"),"market-quotes",{width:"100%",height:"100%",locale:"ja",colorTheme:dark()?"dark":"light",isTransparent:true,showSymbolLogo:true,
-    symbolsGroups:SECTIONS.map(s=>({name:s.name,originalName:s.name,symbols:s.items.map(([n,d])=>({name:n,displayName:d}))}))});
-}
-ticker();
-let qDone=false;
-new IntersectionObserver((es,o)=>{if(es[0].isIntersecting&&!qDone){qDone=true;quotes();o.disconnect()}},{rootMargin:"400px 0px"}).observe(document.getElementById("quotes"));
 
 // 市場の開場状況（祝日は考慮しない目安）
-const MK=[["東京","Asia/Tokyo",[[540,690],[750,930]]],["ロンドン","Europe/London",[[480,990]]],["NY","America/New_York",[[570,960]]]];
+const MK=[["東京","Asia/Tokyo",[[540,690],[750,930]]],["NY","America/New_York",[[570,960]]]];
 function mk(){
   const now=new Date();
   document.getElementById("mk").innerHTML=MK.map(([n,tz,ss])=>{
     const p=Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:tz,weekday:"short",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(now).map(x=>[x.type,x.value]));
-    const m=(+p.hour)*60+(+p.minute);const wk=!["Sat","Sun"].includes(p.weekday);
-    const open=wk&&ss.some(([a,b])=>m>=a&&m<b);
+    const m=(+p.hour)*60+(+p.minute);const open=!["Sat","Sun"].includes(p.weekday)&&ss.some(([a,b])=>m>=a&&m<b);
     return `<span class="pill${open?" open":""}"><span class="dot"></span>${n} ${open?"取引中":"休場"}</span>`;
   }).join("");
 }
 function stamp(){
-  const t=new Intl.DateTimeFormat("ja-JP",{timeZone:"Asia/Tokyo",month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"}).format(new Date());
-  document.getElementById("loaded").textContent=t+" 読込";
+  document.getElementById("loaded").textContent=new Intl.DateTimeFormat("ja-JP",{timeZone:"Asia/Tokyo",month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"}).format(new Date())+" 読込";
 }
-mk();stamp();setInterval(mk,60000);
-
-document.getElementById("reload").addEventListener("click",()=>{
-  ticker();if(qDone)quotes();
-  for(const c of cards){c.dataset.done="";const r=c.getBoundingClientRect();if(r.bottom>-300&&r.top<innerHeight+300&&!c.closest(".hide"))mini(c);}
-  stamp();
-});
-// アプリ復帰時、10分以上経っていれば自動で再読込
+function refresh(){loadQuotes();loadFunds();mk();stamp()}
+refresh();setInterval(mk,60000);
+document.getElementById("reload").addEventListener("click",refresh);
 let hiddenAt=0;
-document.addEventListener("visibilitychange",()=>{if(document.hidden)hiddenAt=Date.now();else if(hiddenAt&&Date.now()-hiddenAt>600000)document.getElementById("reload").click()});
-matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>document.getElementById("reload").click());
+document.addEventListener("visibilitychange",()=>{if(document.hidden)hiddenAt=Date.now();else if(hiddenAt&&Date.now()-hiddenAt>600000)refresh()});
 }
 </script>
 </body>
