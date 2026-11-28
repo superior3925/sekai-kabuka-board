@@ -82,6 +82,30 @@ def yahoo(sym):
               for t, c in zip(ts, closes) if c is not None]
     if not series:
         raise ValueError("no data")
+    # 株式分割の調整（Yahoo側で未調整の場合のみ：分割日前後で値が分割比率ぶん飛んでいたら過去分を割り戻す）
+    splits = (res.get("events") or {}).get("splits") or {}
+    for sp in sorted(splits.values(), key=lambda x: x["date"]):
+        ratio = sp["numerator"] / sp["denominator"]
+        if ratio <= 0 or abs(ratio - 1) < 1e-9:
+            continue
+        sd = (datetime.datetime.fromtimestamp(sp["date"], datetime.timezone.utc) + off).date()
+        before = [c for d, c in series if d < sd]
+        after = [c for d, c in series if d >= sd]
+        if not before or not after:
+            continue
+        jump = before[-1] / after[0]
+        if abs(jump / ratio - 1) < 0.25:
+            series = [(d, c / ratio if d < sd else c) for d, c in series]
+            print(f"  split-adjusted {sym} {sd} ratio {ratio}")
+    # 念のため: 1日で3倍以上/3分の1以下の飛びは未調整の分割とみなして過去分を割り戻す
+    fixed = list(series)
+    for i in range(len(fixed) - 1, 0, -1):
+        r = fixed[i - 1][1] / fixed[i][1]
+        if r >= 3 or r <= 1 / 3:
+            k = round(r) if r >= 3 else 1 / round(1 / r)
+            fixed = [(d, c / k) for d, c in fixed[:i]] + fixed[i:]
+            print(f"  jump-adjusted {sym} at {fixed[i][0]} factor {k}")
+    series = fixed
     price = meta.get("regularMarketPrice") or series[-1][1]
     ptime = meta.get("regularMarketTime")
     pdate = (datetime.datetime.fromtimestamp(ptime, datetime.timezone.utc) + off).date() if ptime else series[-1][0]
