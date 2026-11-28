@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28T12:50:08Z",
+ "updated": "2026-11-28T13:56:08Z",
  "markets": {
   "ACWI": {
    "price": 150.58,
@@ -56,18 +56,6 @@
    "dd": -0.439922,
    "symbol": "TQQQ"
   },
-  "TOPIX": {
-   "price": 401.4,
-   "asof": "2026/11/27",
-   "ytd": 0.121542,
-   "ybase": 357.8999938964843,
-   "ybaseDate": "2025/12/30",
-   "ath": 440.3999938964844,
-   "athDate": "2026/10/06",
-   "dd": -0.088556,
-   "symbol": "1306.T",
-   "proxy": "1306"
-  },
   "N225": {
    "price": 58711.11,
    "asof": "2026/11/27",
@@ -102,14 +90,14 @@
    "symbol": "CL=F"
   },
   "BTC": {
-   "price": 59142.68,
+   "price": 59043.18,
    "asof": "2026/11/28",
-   "ytd": -0.324152,
+   "ytd": -0.325289,
    "ybase": 87508.828125,
    "ybaseDate": "2025/12/31",
    "ath": 124752.53125,
    "athDate": "2025/10/06",
-   "dd": -0.52592,
+   "dd": -0.526718,
    "symbol": "BTC-USD"
   },
   "USDJPY": {
@@ -121,6 +109,7 @@
    "ath": 163.86399841308594,
    "athDate": "2026/07/28",
    "dd": -0.02654,
+   "window": 365,
    "symbol": "JPY=X"
   },
   "EURJPY": {
@@ -132,7 +121,21 @@
    "ath": 187.55799865722656,
    "athDate": "2026/04/16",
    "dd": -0.070154,
+   "window": 365,
    "symbol": "EURJPY=X"
+  },
+  "TOPIX": {
+   "price": 3813.08,
+   "asof": "2026/11/27",
+   "ytd": 0.118544,
+   "ybase": 3408.97,
+   "ybaseDate": "2025/12/30",
+   "ath": 4183.56,
+   "athDate": "2026/10/06",
+   "dd": -0.088556,
+   "symbol": "TOPIX(1306推計)",
+   "lastPrice": 3813.08,
+   "lastDate": "2026/11/27"
   }
  },
  "funds": {
@@ -146,9 +149,9 @@
    "ath": 39019,
    "athDate": "2026/08/14",
    "dd": -0.087368,
-   "ytd": null,
-   "ybase": null,
-   "ybaseDate": null,
+   "ytd": 0.067286,
+   "ybase": 33365,
+   "ybaseDate": "2025/12/30",
    "lastNav": 35610,
    "lastNavDate": "2026/11/27"
   },
@@ -162,9 +165,9 @@
    "ath": 45727,
    "athDate": "2026/08/14",
    "dd": -0.076716,
-   "ytd": null,
-   "ybase": null,
-   "ybaseDate": null,
+   "ytd": 0.067889,
+   "ybase": 39535,
+   "ybaseDate": "2025/12/30",
    "lastNav": 42219,
    "lastNavDate": "2026/11/27"
   },
@@ -178,9 +181,9 @@
    "ath": 19877,
    "athDate": "2026/10/07",
    "dd": -0.160588,
-   "ytd": null,
-   "ybase": null,
-   "ybaseDate": null,
+   "ytd": 0.041706,
+   "ybase": 16017,
+   "ybaseDate": "2025/12/30",
    "lastNav": 16685,
    "lastNavDate": "2026/11/27"
   },
@@ -194,9 +197,9 @@
    "ath": 22784,
    "athDate": "2026/10/07",
    "dd": -0.313246,
-   "ytd": null,
-   "ybase": null,
-   "ybaseDate": null,
+   "ytd": -0.027351,
+   "ybase": 16087,
+   "ybaseDate": "2025/12/30",
    "lastNav": 15647,
    "lastNavDate": "2026/11/27"
   }
