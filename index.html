@@ -46,6 +46,11 @@ h1{font:600 clamp(28px,5vw,44px)/1.05 "Source Serif 4","Noto Sans JP",serif;marg
 .chg{margin-top:6px;font-size:16px;font-weight:500;white-space:nowrap}
 .chg.up{color:var(--up)}.chg.down{color:var(--down)}
 .asof{margin-top:6px;font-size:13px;color:var(--sub)}
+.st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px;padding-top:8px;border-top:1px dashed var(--rule);font-size:12px;color:var(--sub)}
+.st span{display:flex;flex-direction:column;gap:1px}
+.st b{font-size:14px;font-weight:600;color:var(--ink);white-space:nowrap}
+.st b small{display:block;font-size:11px;font-weight:400;color:var(--sub)}
+.st b.up{color:var(--up)}.st b.down{color:var(--down)}
 .note{font-size:13px;color:var(--sub);padding:18px 0 28px;margin-top:20px;border-top:1px solid var(--rule)}
 .note p{margin:0 0 6px}
 .tradingview-widget-copyright{display:none}
@@ -69,31 +74,32 @@ h1{font:600 clamp(28px,5vw,44px)/1.05 "Source Serif 4","Noto Sans JP",serif;marg
   <div class="grid" id="grid"></div>
   <div class="note">
     <p>市場の値は <a href="https://jp.tradingview.com/" rel="noopener">TradingView</a> の無料ウィジェットから、ページを開くたびに取得しています。S&amp;P 500・NASDAQ100はほぼ24時間取引されるCFDの値、TOPIX・日経平均は大阪取引所の先物（夜間取引を含む）の値です。ETFは米国の取引時間外は直近の終値です。一部は15〜20分遅れることがあります。</p>
-    <p>投信の基準価額は1日1回の公表値で、マネックス証券・みんかぶの掲載値を自動取得しています（夕方〜夜と朝に更新）。前日比は前営業日の基準価額との差です。</p>
+    <p>投信の基準価額は1日1回の公表値で、マネックス証券・みんかぶの掲載値を自動取得しています。前日比は前営業日の基準価額との差です。</p>
+    <p>年初来リターン・最高値・最高値からの乖離は1時間ごとに自動計算しています。市場銘柄はYahoo Financeの日足（S&amp;P 500・NASDAQ100・TOPIX・日経平均は先物やCFDではなく指数そのもの）、投信は基準価額で、いずれも終値ベースです。年初来は前年最終営業日の値と比べています。</p>
     <p id="fundsMeta"></p>
   </div>
 </main>
 <script>
 {
 const ITEMS=[
-  {s:"NASDAQ:ACWI",n:"ACWI",t:"全世界株ETF"},
+  {s:"NASDAQ:ACWI",m:"ACWI",n:"ACWI",t:"全世界株ETF"},
   {f:"0331418A",n:"eMAXIS Slim 全世界株式(オール・カントリー)"},
-  {s:"FOREXCOM:SPXUSD",n:"S&P 500",t:"CFD"},
+  {s:"FOREXCOM:SPXUSD",m:"SPX",n:"S&P 500",t:"CFD"},
   {f:"03311187",n:"eMAXIS Slim 米国株式(S&P500)"},
-  {s:"FOREXCOM:NSXUSD",n:"NASDAQ100",t:"CFD"},
+  {s:"FOREXCOM:NSXUSD",m:"NDX",n:"NASDAQ100",t:"CFD"},
   {f:"9I314241",n:"楽天・プラス・NASDAQ-100"},
-  {s:"AMEX:QLD",n:"QLD",t:"NASDAQ100 2倍ETF"},
+  {s:"AMEX:QLD",m:"QLD",n:"QLD",t:"NASDAQ100 2倍ETF"},
   {f:"AY311247",n:"auAMレバレッジNASDAQ100 為替ヘッジ無し"},
-  {s:"NASDAQ:TQQQ",n:"TQQQ",t:"NASDAQ100 3倍ETF"},
-  {s:"OSE:TOPIX1!",n:"TOPIX",t:"先物"},
-  {s:"OSE:NK2251!",n:"日経平均",t:"先物"},
-  {s:"OANDA:XAUUSD",n:"ゴールド",t:"ドル/oz"},
-  {s:"OANDA:WTICOUSD",n:"WTI原油",t:"ドル/bbl"},
-  {s:"BITSTAMP:BTCUSD",n:"ビットコイン",t:"ドル"},
-  {s:"FX:USDJPY",n:"ドル円"},
-  {s:"FX:EURJPY",n:"ユーロ円"}
+  {s:"NASDAQ:TQQQ",m:"TQQQ",n:"TQQQ",t:"NASDAQ100 3倍ETF"},
+  {s:"OSE:TOPIX1!",m:"TOPIX",n:"TOPIX",t:"先物"},
+  {s:"OSE:NK2251!",m:"N225",n:"日経平均",t:"先物"},
+  {s:"OANDA:XAUUSD",m:"GOLD",n:"ゴールド",t:"ドル/oz"},
+  {s:"OANDA:WTICOUSD",m:"WTI",n:"WTI原油",t:"ドル/bbl"},
+  {s:"BITSTAMP:BTCUSD",m:"BTC",n:"ビットコイン",t:"ドル"},
+  {s:"FX:USDJPY",m:"USDJPY",n:"ドル円"},
+  {s:"FX:EURJPY",m:"EURJPY",n:"ユーロ円"}
 ];
-const FUNDS_URLS=["https://raw.githubusercontent.com/superior3925/sekai-kabuka-board/main/funds.json","funds.json"];
+const DATA_URLS=["https://raw.githubusercontent.com/superior3925/sekai-kabuka-board/main/data.json","data.json"];
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const dark=()=>matchMedia("(prefers-color-scheme: dark)").matches;
 const grid=document.getElementById("grid");
@@ -101,6 +107,7 @@ const grid=document.getElementById("grid");
 grid.innerHTML=ITEMS.map((it,i)=>`<div class="card" id="c${i}">
   <div class="lb"><span>${esc(it.n)}</span>${it.f?'<span class="tag fund">投信</span>':it.t?`<span class="tag">${esc(it.t)}</span>`:""}</div>
   ${it.f?`<div class="fund-body" data-f="${esc(it.f)}"><div class="px">—</div><div class="chg">&nbsp;</div><div class="asof">取得中…</div></div>`:`<div class="wb" data-s="${esc(it.s)}"><div class="ph">読込中…</div></div>`}
+  <div class="st" data-k="${it.f?"f:"+esc(it.f):"m:"+esc(it.m)}"><span>年初来 <b>—</b></span><span>最高値 <b>—</b></span><span>最高値から <b>—</b></span></div>
 </div>`).join("");
 
 // TradingView single-quote: 1銘柄ずつ順番に読み込む
@@ -119,25 +126,41 @@ function loadQuotes(){q=[...boxes];busy=false;pump()}
 
 // 投信の基準価額
 const fmt=(n,d=0)=>Number(n).toLocaleString("ja-JP",{minimumFractionDigits:d,maximumFractionDigits:d});
-async function loadFunds(){
+const sgn=(x,d=2)=>`${x>0?"+":""}${fmt(x*100,d)}%`;
+const digits=v=>v>=1000?0:v>=10?2:v>=1?3:4;
+const cls=x=>x>0?"up":x<0?"down":"";
+async function loadData(){
   let data=null;
-  for(const u of FUNDS_URLS){
+  for(const u of DATA_URLS){
     try{const r=await fetch(u+"?t="+Date.now(),{cache:"no-store"});if(r.ok){data=await r.json();break}}catch(e){}
   }
+  // 投信の基準価額
   for(const el of grid.querySelectorAll(".fund-body")){
     const f=data&&data.funds&&data.funds[el.dataset.f];
     const px=el.querySelector(".px"),chg=el.querySelector(".chg"),asof=el.querySelector(".asof");
     if(!f||f.nav==null){px.textContent="—";chg.innerHTML="&nbsp;";asof.textContent="基準価額を取得できませんでした";continue}
     px.textContent=fmt(f.nav);px.insertAdjacentHTML("beforeend","<small>円</small>");
     const c=Number(f.change),p=Number(f.pct);
-    chg.className="chg "+(c>0?"up":c<0?"down":"");
+    chg.className="chg "+cls(c);
     chg.textContent=`${c>0?"+":""}${fmt(c)}円（${p>0?"+":""}${fmt(p,2)}%）`;
     asof.textContent=`基準日 ${f.date}`;
+  }
+  // 年初来・最高値・最高値からの乖離
+  for(const el of grid.querySelectorAll(".st")){
+    const [kind,key]=el.dataset.k.split(":");
+    const r=data&&(kind==="f"?data.funds:data.markets)&&(kind==="f"?data.funds:data.markets)[key];
+    const [y,a,d]=el.querySelectorAll("b");
+    if(!r||r.ath==null){y.textContent=a.textContent=d.textContent="—";continue}
+    y.textContent=r.ytd==null?"—":sgn(r.ytd);y.className=r.ytd==null?"":cls(r.ytd);
+    a.textContent=fmt(r.ath,kind==="f"?0:digits(r.ath));
+    a.insertAdjacentHTML("beforeend",`<small>${esc(r.athDate||"")}</small>`);
+    d.textContent=r.dd>-0.00005?"最高値":sgn(r.dd);d.className=r.dd>-0.00005?"up":"down";
+    el.title=kind==="f"?`基準日 ${r.date||""}`:`${r.symbol||""} ${r.asof||""}時点の値で計算`;
   }
   const m=document.getElementById("fundsMeta");
   if(data&&data.updated){
     const t=new Intl.DateTimeFormat("ja-JP",{timeZone:"Asia/Tokyo",month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"}).format(new Date(data.updated));
-    m.textContent=`投信データの最終取得：${t}`;
+    m.textContent=`年初来・最高値・投信データの最終更新：${t}`;
   }
 }
 
@@ -154,7 +177,7 @@ function mk(){
 function stamp(){
   document.getElementById("loaded").textContent=new Intl.DateTimeFormat("ja-JP",{timeZone:"Asia/Tokyo",month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"}).format(new Date())+" 読込";
 }
-function refresh(){loadQuotes();loadFunds();mk();stamp()}
+function refresh(){loadQuotes();loadData();mk();stamp()}
 refresh();setInterval(mk,60000);
 document.getElementById("reload").addEventListener("click",refresh);
 let hiddenAt=0;
