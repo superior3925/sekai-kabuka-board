@@ -2,7 +2,8 @@ name: 株価データの更新
 
 on:
   schedule:
-    - cron: "0 * * * *"   # 1時間ごと
+    - cron: "0 * * * *"            # 1時間ごと
+    - cron: "20,40 0-6 * * 1-5"    # 東京の取引時間中（平日 9:00〜16:00 JST）は20分ごと
   workflow_dispatch:
 
 permissions:
