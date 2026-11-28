@@ -121,6 +121,8 @@ def yahoo_meta(sym):
     # 念のため: 1日で3倍以上/3分の1以下の飛びは未調整の分割とみなして過去分を割り戻す
     fixed = list(series)
     for i in range(len(fixed) - 1, 0, -1):
+        if fixed[i - 1][1] <= 0 or fixed[i][1] <= 0:
+            continue   # マイナス価格（2020/4/20のWTIなど）は分割と無関係なので飛ばす
         r = fixed[i - 1][1] / fixed[i][1]
         if r >= 3 or r <= 1 / 3:
             k = round(r) if r >= 3 else 1 / round(1 / r)
@@ -203,14 +205,24 @@ def topix_stooq():
     return series, series[-1][1], series[-1][0]
 
 
-def topix_google():
-    doc = get("https://www.google.com/finance/quote/TOPIX:INDEXTOPIX?hl=en")
-    m = re.search(r'data-last-price="([\d.]+)"', doc)
+def topix_kabutan():
+    """株探の日足（直近約30営業日）: 日付 始値 高値 安値 終値 前日比"""
+    t = text_of(get("https://kabutan.jp/stock/kabuka?code=0010&ashi=day"))
+    rows = re.findall(r"(\d{2})/(\d{2})/(\d{2}) [\d,.]+ [\d,.]+ [\d,.]+ ([\d,.]+) [+-]?[\d,.]+", t)
+    series = sorted({datetime.date(2000 + int(y), int(m), int(d)): num(c) for y, m, d, c in rows}.items())
+    if len(series) < 5:
+        raise ValueError("kabutan: too few rows")
+    return series[-1][1], series[-1][0], series
+
+
+def topix_yahoojp():
+    t = text_of(get("https://finance.yahoo.co.jp/quote/998405.T"))
+    m = re.search(r"998405\.T ポートフォリオに追加 ([\d,.]+) 前日比 [+-]?[\d,.]+ \( ?[+-]?[\d.]+ ?% ?\) \S+ (\d{1,2})/(\d{1,2})", t)
     if not m:
-        raise ValueError("google: last price not found")
-    ts = re.search(r'data-last-normal-market-timestamp="(\d+)"', doc)
-    d = (datetime.datetime.fromtimestamp(int(ts[1]), JST).date() if ts else NOW.date())
-    return float(m[1]), d
+        raise ValueError("yahoo.co.jp: price not found")
+    mo, d = int(m[2]), int(m[3])
+    y = NOW.year if (mo, d) <= (NOW.month, NOW.day) else NOW.year - 1
+    return num(m[1]), datetime.date(y, mo, d), []
 
 
 def topix(prev):
@@ -226,21 +238,27 @@ def topix(prev):
         return s
     except Exception as e:
         print(f"[market] TOPIX stooq: ERROR {e}")
-    try:
-        price, pdate = topix_google()
-        src = "TOPIX(google)"
-    except Exception as e:
-        print(f"[market] TOPIX google: ERROR {e}")
+    price = None
+    recent = []
+    for name, fn in (("kabutan", topix_kabutan), ("yahoo.co.jp", topix_yahoojp)):
+        try:
+            price, pdate, recent = fn()
+            src = f"TOPIX({name})"
+            break
+        except Exception as e:
+            print(f"[market] TOPIX {name}: ERROR {e}")
+    if price is None:
         # 最後の手段: TOPIX連動ETF(1306)の値動きから推計
         series, p1306, pdate = yahoo("1306.T")
         same_day = [c for d, c in series if d == seed_a[1]]
         ratio = seed_a[0] / same_day[0]   # 2026/10/06 の TOPIX終値 ÷ 1306終値
         price, src = p1306 * ratio, "TOPIX(1306推計)"
-    cands = [seed_a, (price, pdate)]
+    cands = [seed_a, (price, pdate)] + [(c, d) for d, c in recent]
     if prev.get("ath") and prev.get("athDate"):
         cands.append((prev["ath"], parse_date(prev["athDate"])))
     athv, athd = max(cands, key=lambda c: c[0])
-    yb = seed_y if seed_y[1].year == pdate.year - 1 else (
+    prev_year = [(c, d) for d, c in recent if d.year == pdate.year - 1]
+    yb = seed_y if seed_y[1].year == pdate.year - 1 else prev_year[-1] if prev_year else (
         (prev["lastPrice"], parse_date(prev["lastDate"])) if prev.get("lastDate") and parse_date(prev["lastDate"]).year == pdate.year - 1 else None)
     return {"price": round(price, 2), "asof": ymd(pdate),
             "ytd": r4(price / yb[0] - 1) if yb else None, "ybase": yb[0] if yb else None, "ybaseDate": ymd(yb[1]) if yb else None,
