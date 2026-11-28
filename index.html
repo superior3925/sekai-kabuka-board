@@ -75,7 +75,7 @@ h1{font:600 clamp(28px,5vw,44px)/1.05 "Source Serif 4","Noto Sans JP",serif;marg
   <div class="note">
     <p>市場の値は <a href="https://jp.tradingview.com/" rel="noopener">TradingView</a> の無料ウィジェットから、ページを開くたびに取得しています。S&amp;P 500・NASDAQ100はほぼ24時間取引されるCFDの値、TOPIX・日経平均は大阪取引所の先物（夜間取引を含む）の値です。ETFは米国の取引時間外は直近の終値です。一部は15〜20分遅れることがあります。</p>
     <p>投信の基準価額は1日1回の公表値で、マネックス証券・みんかぶの掲載値を自動取得しています。前日比は前営業日の基準価額との差です。</p>
-    <p>年初来リターン・最高値・最高値からの乖離は1時間ごとに自動計算しています（終値ベース、年初来は前年最終営業日の値との比較）。市場銘柄はYahoo Financeの日足で、S&amp;P 500・NASDAQ100・日経平均は先物やCFDではなく指数そのもの、TOPIXは指数の履歴が取れないためTOPIX連動ETF（1306）の値です。投信の最高値は楽天証券の設定来高値と、それ以降の基準価額から求めています。</p>
+    <p>年初来リターン・最高値・最高値からの乖離は1時間ごとに自動計算しています（いずれも終値ベース、年初来は前年最終営業日の終値との比較）。株価指数・ETF・商品・ビットコインはYahoo Financeで取得できる全期間の最高値、為替は直近1年間の高値です。S&amp;P 500・NASDAQ100・日経平均・TOPIXは先物やCFDではなく指数そのものの値で計算しています。投信の最高値は楽天証券の設定来高値と、それ以降の基準価額から求めています。</p>
     <p id="fundsMeta"></p>
   </div>
 </main>
@@ -152,9 +152,10 @@ async function loadData(){
     const [y,a,d]=el.querySelectorAll("b");
     if(!r||r.ath==null){y.textContent=a.textContent=d.textContent="—";continue}
     y.textContent=r.ytd==null?"—":sgn(r.ytd);y.className=r.ytd==null?"":cls(r.ytd);
-    a.textContent=fmt(r.ath,kind==="f"?0:digits(r.ath))+(r.proxy?"円":"");
-    a.insertAdjacentHTML("beforeend",`<small>${r.proxy?"ETF(1306) ":""}${esc(r.athDate||"")}</small>`);
-    d.textContent=r.dd>-0.00005?"最高値":sgn(r.dd);d.className=r.dd>-0.00005?"up":"down";
+    a.textContent=fmt(r.ath,kind==="f"?0:digits(r.ath));
+    a.insertAdjacentHTML("beforeend",`<small>${esc(r.athDate||"")}</small>`);
+    if(r.window){const sp=el.querySelectorAll("span");sp[1].firstChild.textContent="1年高値 ";sp[2].firstChild.textContent="1年高値から ";}
+    d.textContent=r.dd>-0.00005?"更新中":sgn(r.dd);d.className=r.dd>-0.00005?"up":"down";
     el.title=kind==="f"?`基準日 ${r.date||""}`:`${r.symbol||""} ${r.asof||""}時点の値で計算`;
   }
   const m=document.getElementById("fundsMeta");
