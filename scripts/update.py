@@ -15,7 +15,6 @@ MARKETS = {
     "NDX":    ["^NDX"],
     "QLD":    ["QLD"],
     "TQQQ":   ["TQQQ"],
-    "TOPIX":  ["1306.T"],   # Yahoo に TOPIX 指数がないため TOPIX連動ETF(1306)で代用
     "N225":   ["^N225"],
     "GOLD":   ["GC=F"],
     "WTI":    ["CL=F"],
@@ -24,15 +23,20 @@ MARKETS = {
     "EURJPY": ["EURJPY=X"],
 }
 
+WINDOW = {"USDJPY": 365, "EURJPY": 365}   # 為替は直近1年の高値
+
+# TOPIX は Yahoo に指数がないため別途取得（2025年末・最高値は公表値）
+TOPIX_SEED = {"ybase": [3408.97, "2025/12/30"], "ath": [4183.56, "2026/10/06"]}
+
 FUNDS = {
     "0331418A": {"name": "eMAXIS Slim 全世界株式(オール・カントリー)", "isin": "JP90C000H1T1", "src": ["minkabu"],
-                 "seed_ath": [39019, "2026/08/14"], "seed_ybase": None},
+                 "seed_ath": [39019, "2026/08/14"], "seed_ybase": [33365, "2025/12/30"]},
     "03311187": {"name": "eMAXIS Slim 米国株式(S&P500)", "isin": "JP90C000GKC6", "src": ["minkabu"],
-                 "seed_ath": [45727, "2026/08/14"], "seed_ybase": None},
+                 "seed_ath": [45727, "2026/08/14"], "seed_ybase": [39535, "2025/12/30"]},
     "9I314241": {"name": "楽天・プラス・NASDAQ-100インデックス・ファンド", "isin": "JP90C000QF22", "src": ["minkabu"],
-                 "seed_ath": [19877, "2026/10/07"], "seed_ybase": None},
+                 "seed_ath": [19877, "2026/10/07"], "seed_ybase": [16017, "2025/12/30"]},
     "AY311247": {"name": "auAMレバレッジNASDAQ100為替ヘッジ無し", "isin": None, "src": ["minkabu"],
-                 "seed_ath": [22784, "2026/10/07"], "seed_ybase": None},
+                 "seed_ath": [22784, "2026/10/07"], "seed_ybase": [16087, "2025/12/30"]},
 }
 
 
@@ -112,14 +116,18 @@ def yahoo(sym):
     return series, float(price), pdate
 
 
-def stats(series, price, pdate):
+def stats(series, price, pdate, window_days=None):
     pts = list(series)
+    if window_days:
+        start = pdate - datetime.timedelta(days=window_days)
+        pts = [p for p in pts if p[0] >= start or p[0].year < pdate.year]
     if not pts or pts[-1][0] < pdate:
         pts.append((pdate, price))
     year = pdate.year
     prev = [p for p in pts if p[0].year < year]
     base = prev[-1] if prev else None
-    ath = max(pts, key=lambda p: p[1])
+    ath_pts = [p for p in pts if not window_days or p[0] >= pdate - datetime.timedelta(days=window_days)]
+    ath = max(ath_pts, key=lambda p: p[1])
     if price > ath[1]:
         ath = (pdate, price)
     return {
@@ -169,6 +177,60 @@ def rakuten_ath(isin):
     return num(m[1]), datetime.date(int(m[2]), int(m[3]), int(m[4]))
 
 
+def topix_stooq():
+    t = get("https://stooq.com/q/d/l/?s=%5Etpx&i=d")
+    rows = [l.split(",") for l in t.strip().splitlines()[1:]]
+    series = [(datetime.datetime.strptime(r[0], "%Y-%m-%d").date(), float(r[4])) for r in rows if len(r) >= 5 and r[4] not in ("", "null")]
+    if len(series) < 200:
+        raise ValueError("stooq: too few rows: " + t[:120])
+    return series, series[-1][1], series[-1][0]
+
+
+def topix_google():
+    doc = get("https://www.google.com/finance/quote/TOPIX:INDEXTOPIX?hl=en")
+    m = re.search(r'data-last-price="([\d.]+)"', doc)
+    if not m:
+        raise ValueError("google: last price not found")
+    ts = re.search(r'data-last-normal-market-timestamp="(\d+)"', doc)
+    d = (datetime.datetime.fromtimestamp(int(ts[1]), JST).date() if ts else NOW.date())
+    return float(m[1]), d
+
+
+def topix(prev):
+    """実際のTOPIX指数で 年初来/最高値/乖離 を計算"""
+    seed_y = (TOPIX_SEED["ybase"][0], parse_date(TOPIX_SEED["ybase"][1]))
+    seed_a = (TOPIX_SEED["ath"][0], parse_date(TOPIX_SEED["ath"][1]))
+    try:
+        series, price, pdate = topix_stooq()
+        s = stats(series, price, pdate)
+        if seed_a[0] > s["ath"]:
+            s["ath"], s["athDate"] = seed_a[0], ymd(seed_a[1]); s["dd"] = r4(price / seed_a[0] - 1)
+        s["symbol"] = "TOPIX(stooq)"
+        return s
+    except Exception as e:
+        print(f"[market] TOPIX stooq: ERROR {e}")
+    try:
+        price, pdate = topix_google()
+        src = "TOPIX(google)"
+    except Exception as e:
+        print(f"[market] TOPIX google: ERROR {e}")
+        # 最後の手段: TOPIX連動ETF(1306)の値動きから推計
+        series, p1306, pdate = yahoo("1306.T")
+        same_day = [c for d, c in series if d == seed_a[1]]
+        ratio = seed_a[0] / same_day[0]   # 2026/10/06 の TOPIX終値 ÷ 1306終値
+        price, src = p1306 * ratio, "TOPIX(1306推計)"
+    cands = [seed_a, (price, pdate)]
+    if prev.get("ath") and prev.get("athDate"):
+        cands.append((prev["ath"], parse_date(prev["athDate"])))
+    athv, athd = max(cands, key=lambda c: c[0])
+    yb = seed_y if seed_y[1].year == pdate.year - 1 else (
+        (prev["lastPrice"], parse_date(prev["lastDate"])) if prev.get("lastDate") and parse_date(prev["lastDate"]).year == pdate.year - 1 else None)
+    return {"price": round(price, 2), "asof": ymd(pdate),
+            "ytd": r4(price / yb[0] - 1) if yb else None, "ybase": yb[0] if yb else None, "ybaseDate": ymd(yb[1]) if yb else None,
+            "ath": athv, "athDate": ymd(athd), "dd": r4(price / athv - 1), "symbol": src,
+            "lastPrice": round(price, 2), "lastDate": ymd(pdate)}
+
+
 def parse_date(s):
     return datetime.datetime.strptime(s, "%Y/%m/%d").date()
 
@@ -187,7 +249,9 @@ def main():
         done = False
         for sym in syms:
             try:
-                s = stats(*yahoo(sym))
+                s = stats(*yahoo(sym), window_days=WINDOW.get(key))
+                if WINDOW.get(key):
+                    s["window"] = WINDOW[key]
                 s["symbol"] = sym
                 if key == "TOPIX":
                     s["proxy"] = "1306"
@@ -202,6 +266,14 @@ def main():
             out["markets"][key] = prev or {}
             print(f"[market] {key}: keep previous")
         time.sleep(1)
+
+    # TOPIX
+    try:
+        out["markets"]["TOPIX"] = topix(old.get("markets", {}).get("TOPIX", {}))
+        print(f"[market] TOPIX: {out['markets']['TOPIX']}")
+    except Exception as e:
+        print(f"[market] TOPIX: ERROR {e}")
+        out["markets"]["TOPIX"] = old.get("markets", {}).get("TOPIX", {})
 
     # 投信
     for code, info in FUNDS.items():
