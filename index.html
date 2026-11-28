@@ -32,7 +32,7 @@ h1{font:600 clamp(28px,5vw,44px)/1.05 "Source Serif 4","Noto Sans JP",serif;marg
 .pill.open .dot{background:#1a9e5a}
 .btn{font:inherit;color:inherit;min-height:44px;padding:0 14px;border:1px solid var(--ink);background:transparent;border-radius:4px;cursor:pointer;font-size:14px;font-weight:500}
 .btn:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin:20px 0 0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin:14px 0 0}
 .card{background:var(--bg);position:relative;min-height:150px;padding:10px 12px 8px}
 .lb{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;line-height:1.3;min-height:22px}
 .tag{flex:none;font-size:11px;font-weight:500;padding:1px 6px;border-radius:3px;background:var(--panel);color:var(--sub)}
@@ -51,6 +51,14 @@ h1{font:600 clamp(28px,5vw,44px)/1.05 "Source Serif 4","Noto Sans JP",serif;marg
 .st b{font-size:14px;font-weight:600;color:var(--ink);white-space:nowrap}
 .st b small{display:block;font-size:11px;font-weight:400;color:var(--sub)}
 .st b.up{color:var(--up)}.st b.down{color:var(--down)}
+.tabs{display:flex;gap:4px;padding-top:12px}
+.tabs button{font:inherit;min-height:44px;padding:0 16px;border:0;border-bottom:3px solid transparent;background:transparent;color:var(--sub);font-size:15px;font-weight:700;cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--red)}
+.tabs button:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+.rg{font:600 26px/1.2 "Source Serif 4","Noto Sans JP",serif;margin:28px 0 0;padding-bottom:6px;border-bottom:2px solid var(--ink)}
+.sg{font-size:14px;font-weight:700;color:var(--sub);margin:16px 0 0}
+.sgrid{margin-top:8px}
+.st b small+small{margin-top:0}
 .note{font-size:13px;color:var(--sub);padding:18px 0 28px;margin-top:20px;border-top:1px solid var(--rule)}
 .note p{margin:0 0 6px}
 .tradingview-widget-copyright{display:none}
@@ -70,12 +78,18 @@ h1{font:600 clamp(28px,5vw,44px)/1.05 "Source Serif 4","Noto Sans JP",serif;marg
     </div>
   </div>
 </header>
+<nav class="wrap tabs" id="tabs" role="tablist" aria-label="表示切替">
+  <button type="button" role="tab" data-v="main">主要指標・投信</button>
+  <button type="button" role="tab" data-v="stocks">個別株</button>
+</nav>
 <main class="wrap">
-  <div class="grid" id="grid"></div>
+  <section class="panel" id="p-main"><div class="grid" id="grid"></div></section>
+  <section class="panel" id="p-stocks" hidden></section>
   <div class="note">
-    <p>市場の値は <a href="https://jp.tradingview.com/" rel="noopener">TradingView</a> の無料ウィジェットから、ページを開くたびに取得しています。S&amp;P 500・NASDAQ100はほぼ24時間取引されるCFDの値、TOPIX・日経平均は大阪取引所の先物（夜間取引を含む）の値です。ETFは米国の取引時間外は直近の終値です。一部は15〜20分遅れることがあります。</p>
+    <p>市場の値は <a href="https://jp.tradingview.com/" rel="noopener">TradingView</a> の無料ウィジェットから、ページを開くたびに取得しています。S&amp;P 500・NASDAQ100はほぼ24時間取引されるCFDの値、TOPIX・日経平均は大阪取引所の先物（夜間取引を含む）の値です。米国株・ETFは米国の取引時間外は直近の終値です。一部は15〜20分遅れることがあります。</p>
+    <p>日本株とサムスン電子はTradingViewの無料ウィジェットで表示できないため、Yahoo Financeの株価（約20分遅れ）を東京の取引時間中は約20分ごと、それ以外は1時間ごとに自動取得しています。カードに取得時刻を表示しています。</p>
     <p>投信の基準価額は1日1回の公表値で、マネックス証券・みんかぶの掲載値を自動取得しています。前日比は前営業日の基準価額との差です。</p>
-    <p>年初来リターン・最高値・最高値からの乖離は1時間ごとに自動計算しています（いずれも終値ベース、年初来は前年最終営業日の終値との比較）。株価指数・ETF・商品・ビットコインはYahoo Financeで取得できる全期間の最高値、為替は直近1年間の高値です。S&amp;P 500・NASDAQ100・日経平均・TOPIXは先物やCFDではなく指数そのものの値で計算しています。投信の最高値は楽天証券の設定来高値と、それ以降の基準価額から求めています。</p>
+    <p>年初来リターン・最高値・最高値からの乖離は自動計算しています（いずれも終値ベース、年初来は前年最終営業日の終値との比較）。株価指数・個別株・ETF・商品・ビットコインはYahoo Financeで取得できる全期間の最高値（株式分割調整後）、為替は直近1年間の高値です。S&amp;P 500・NASDAQ100・日経平均・TOPIXは先物やCFDではなく指数そのものの値で計算しています。投信の最高値は楽天証券の設定来高値と、それ以降の基準価額から求めています。</p>
     <p id="fundsMeta"></p>
   </div>
 </main>
@@ -99,19 +113,45 @@ const ITEMS=[
   {s:"FX:USDJPY",m:"USDJPY",n:"ドル円"},
   {s:"FX:EURJPY",m:"EURJPY",n:"ユーロ円"}
 ];
+// 個別株: s=TradingViewで表示 / d=データ(Yahoo)で表示、k=data.json の stocks キー
+const STOCKS=[
+  {region:"米国",groups:[
+    {name:"半導体",items:[{s:"NASDAQ:NVDA",k:"NVDA",n:"エヌビディア"},{s:"NASDAQ:AVGO",k:"AVGO",n:"ブロードコム"},{s:"NASDAQ:AMD",k:"AMD",n:"AMD"},{s:"NASDAQ:INTC",k:"INTC",n:"インテル"}]},
+    {name:"ソフトウェア・AI",items:[{s:"NASDAQ:MSFT",k:"MSFT",n:"マイクロソフト"},{s:"NASDAQ:PLTR",k:"PLTR",n:"パランティア"},{s:"NASDAQ:ANT",k:"ANT",n:"アンソロピック",t:"11/19上場"}]},
+    {name:"ネット・メディア",items:[{s:"NASDAQ:GOOGL",k:"GOOGL",n:"アルファベット(グーグル)"},{s:"NASDAQ:META",k:"META",n:"メタ"},{s:"NASDAQ:AMZN",k:"AMZN",n:"アマゾン"},{s:"NASDAQ:NFLX",k:"NFLX",n:"ネットフリックス"}]},
+    {name:"ハードウェア・EV・宇宙",items:[{s:"NASDAQ:AAPL",k:"AAPL",n:"アップル"},{s:"NASDAQ:TSLA",k:"TSLA",n:"テスラ"},{s:"NASDAQ:SPCX",k:"SPCX",n:"スペースX",t:"6/12上場"}]}
+  ]},
+  {region:"日本",groups:[
+    {name:"半導体",items:[{d:1,k:"6857",n:"アドバンテスト",t:"6857"},{d:1,k:"285A",n:"キオクシア",t:"285A"}]},
+    {name:"電機・IT",items:[{d:1,k:"6758",n:"ソニーグループ",t:"6758"},{d:1,k:"6701",n:"NEC",t:"6701"}]},
+    {name:"インターネット",items:[{d:1,k:"4755",n:"楽天グループ",t:"4755"}]},
+    {name:"自動車",items:[{d:1,k:"7203",n:"トヨタ自動車",t:"7203"}]},
+    {name:"小売・レジャー",items:[{d:1,k:"9983",n:"ファーストリテイリング",t:"9983"},{d:1,k:"4661",n:"オリエンタルランド",t:"4661"}]}
+  ]},
+  {region:"日米以外",groups:[
+    {name:"半導体",items:[{s:"NYSE:TSM",k:"TSM",n:"TSMC",t:"台湾・米国ADR"},{d:1,k:"005930",n:"サムスン電子",t:"韓国"},{s:"NASDAQ:ASML",k:"ASML",n:"ASML",t:"オランダ・米国上場"}]}
+  ]}
+];
 const DATA_URLS=["https://raw.githubusercontent.com/superior3925/sekai-kabuka-board/main/data.json","data.json"];
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const dark=()=>matchMedia("(prefers-color-scheme: dark)").matches;
-const grid=document.getElementById("grid");
+const ST=k=>`<div class="st" data-k="${k}"><span>年初来 <b>—</b></span><span>最高値 <b>—</b></span><span>最高値から <b>—</b></span></div>`;
+const PXB=attr=>`<div class="fund-body" ${attr}><div class="px">—</div><div class="chg">&nbsp;</div><div class="asof">取得中…</div></div>`;
+const WB=s=>`<div class="wb" data-s="${esc(s)}"><div class="ph">読込中…</div></div>`;
 
-grid.innerHTML=ITEMS.map((it,i)=>`<div class="card" id="c${i}">
+document.getElementById("grid").innerHTML=ITEMS.map(it=>`<div class="card">
   <div class="lb"><span>${esc(it.n)}</span>${it.f?'<span class="tag fund">投信</span>':it.t?`<span class="tag">${esc(it.t)}</span>`:""}</div>
-  ${it.f?`<div class="fund-body" data-f="${esc(it.f)}"><div class="px">—</div><div class="chg">&nbsp;</div><div class="asof">取得中…</div></div>`:`<div class="wb" data-s="${esc(it.s)}"><div class="ph">読込中…</div></div>`}
-  <div class="st" data-k="${it.f?"f:"+esc(it.f):"m:"+esc(it.m)}"><span>年初来 <b>—</b></span><span>最高値 <b>—</b></span><span>最高値から <b>—</b></span></div>
+  ${it.f?PXB(`data-f="${esc(it.f)}"`):WB(it.s)}
+  ${ST(it.f?"f:"+esc(it.f):"m:"+esc(it.m))}
 </div>`).join("");
 
-// TradingView single-quote: 1銘柄ずつ順番に読み込む
-const boxes=[...grid.querySelectorAll(".wb")];
+document.getElementById("p-stocks").innerHTML=STOCKS.map(r=>`<h2 class="rg">${esc(r.region)}</h2>`+r.groups.map(g=>`<h3 class="sg">${esc(g.name)}</h3><div class="grid sgrid">${g.items.map(it=>`<div class="card">
+  <div class="lb"><span>${esc(it.n)}</span>${it.t?`<span class="tag">${esc(it.t)}</span>`:""}</div>
+  ${it.d?PXB(`data-d="${esc(it.k)}"`):WB(it.s)}
+  ${ST("k:"+esc(it.k))}
+</div>`).join("")}</div>`).join("")).join("");
+
+// TradingView single-quote: 表示中のタブだけ、1銘柄ずつ順番に読み込む
 let q=[],busy=false;
 function pump(){if(busy)return;const el=q.shift();if(!el)return;busy=true;draw(el);setTimeout(()=>{busy=false;pump()},150)}
 function draw(el){
@@ -120,22 +160,27 @@ function draw(el){
   const w=document.createElement("div");w.className="tradingview-widget-container__widget";c.appendChild(w);
   const s=document.createElement("script");s.src="https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js";s.async=true;
   s.text=JSON.stringify({symbol:el.dataset.s,width:"100%",isTransparent:true,colorTheme:dark()?"dark":"light",locale:"ja",largeChartUrl:""});
-  c.appendChild(s);el.appendChild(c);
+  c.appendChild(s);el.appendChild(c);el.dataset.done="1";
 }
-function loadQuotes(){q=[...boxes];busy=false;pump()}
+const panel=()=>document.querySelector(".panel:not([hidden])");
+function loadQuotes(force){
+  const els=[...panel().querySelectorAll(".wb")].filter(e=>force||!e.dataset.done);
+  q=q.filter(e=>!els.includes(e)).concat(els);pump();
+}
 
-// 投信の基準価額
 const fmt=(n,d=0)=>Number(n).toLocaleString("ja-JP",{minimumFractionDigits:d,maximumFractionDigits:d});
 const sgn=(x,d=2)=>`${x>0?"+":""}${fmt(x*100,d)}%`;
 const digits=v=>v>=1000?0:v>=10?2:v>=1?3:4;
 const cls=x=>x>0?"up":x<0?"down":"";
+const CUR={JPY:"円",KRW:"ウォン",USD:"ドル"};
+const jst=(iso,o)=>new Intl.DateTimeFormat("ja-JP",{timeZone:"Asia/Tokyo",...o}).format(new Date(iso));
 async function loadData(){
   let data=null;
   for(const u of DATA_URLS){
     try{const r=await fetch(u+"?t="+Date.now(),{cache:"no-store"});if(r.ok){data=await r.json();break}}catch(e){}
   }
   // 投信の基準価額
-  for(const el of grid.querySelectorAll(".fund-body")){
+  for(const el of document.querySelectorAll(".fund-body[data-f]")){
     const f=data&&data.funds&&data.funds[el.dataset.f];
     const px=el.querySelector(".px"),chg=el.querySelector(".chg"),asof=el.querySelector(".asof");
     if(!f||f.nav==null){px.textContent="—";chg.innerHTML="&nbsp;";asof.textContent="基準価額を取得できませんでした";continue}
@@ -145,25 +190,47 @@ async function loadData(){
     chg.textContent=`${c>0?"+":""}${fmt(c)}円（${p>0?"+":""}${fmt(p,2)}%）`;
     asof.textContent=`基準日 ${f.date}`;
   }
+  // 日本株・サムスン（Yahooの値）
+  for(const el of document.querySelectorAll(".fund-body[data-d]")){
+    const r=data&&data.stocks&&data.stocks[el.dataset.d];
+    const px=el.querySelector(".px"),chg=el.querySelector(".chg"),asof=el.querySelector(".asof");
+    if(!r||r.price==null){px.textContent="—";chg.innerHTML="&nbsp;";asof.textContent="株価を取得できませんでした";continue}
+    const dg=r.currency==="KRW"?0:digits(r.price);
+    px.textContent=fmt(r.price,dg);px.insertAdjacentHTML("beforeend",`<small>${esc(CUR[r.currency]||r.currency||"")}</small>`);
+    if(r.change!=null){const c=Number(r.change);chg.className="chg "+cls(c);chg.textContent=`${c>0?"+":""}${fmt(c,dg)}（${sgn(r.pct)}）`}
+    asof.textContent=r.time?`${jst(r.time,{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"})} 時点の値`:`${r.asof} 終値`;
+  }
   // 年初来・最高値・最高値からの乖離
-  for(const el of grid.querySelectorAll(".st")){
+  for(const el of document.querySelectorAll(".st")){
     const [kind,key]=el.dataset.k.split(":");
-    const r=data&&(kind==="f"?data.funds:data.markets)&&(kind==="f"?data.funds:data.markets)[key];
+    const src=data&&(kind==="f"?data.funds:kind==="k"?data.stocks:data.markets);
+    const r=src&&src[key];
     const [y,a,d]=el.querySelectorAll("b");
     if(!r||r.ath==null){y.textContent=a.textContent=d.textContent="—";continue}
     y.textContent=r.ytd==null?"—":sgn(r.ytd);y.className=r.ytd==null?"":cls(r.ytd);
-    a.textContent=fmt(r.ath,kind==="f"?0:digits(r.ath));
+    if(r.ytd==null&&r.listed)y.insertAdjacentHTML("beforeend",`<small>上場来 ${esc(sgn(r.sinceIpo))}</small>`);
+    a.textContent=fmt(r.ath,kind==="f"||r.currency==="KRW"?0:digits(r.ath));
     a.insertAdjacentHTML("beforeend",`<small>${esc(r.athDate||"")}</small>`);
     if(r.window){const sp=el.querySelectorAll("span");sp[1].firstChild.textContent="1年高値 ";sp[2].firstChild.textContent="1年高値から ";}
     d.textContent=r.dd>-0.00005?"更新中":sgn(r.dd);d.className=r.dd>-0.00005?"up":"down";
     el.title=kind==="f"?`基準日 ${r.date||""}`:`${r.symbol||""} ${r.asof||""}時点の値で計算`;
   }
   const m=document.getElementById("fundsMeta");
-  if(data&&data.updated){
-    const t=new Intl.DateTimeFormat("ja-JP",{timeZone:"Asia/Tokyo",month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"}).format(new Date(data.updated));
-    m.textContent=`年初来・最高値・投信データの最終更新：${t}`;
-  }
+  if(data&&data.updated)m.textContent=`年初来・最高値・投信・日本株データの最終更新：${jst(data.updated,{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"})}`;
 }
+
+// タブ（#stocks で個別株を直接開ける）
+const tabs=document.getElementById("tabs");
+function show(){
+  const v=location.hash==="#stocks"?"stocks":"main";
+  for(const b of tabs.children)b.setAttribute("aria-selected",b.dataset.v===v);
+  document.getElementById("p-main").hidden=v!=="main";
+  document.getElementById("p-stocks").hidden=v!=="stocks";
+  loadQuotes(false);
+}
+tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.v==="stocks")location.hash="stocks";else history.replaceState(null,"",location.pathname+location.search);show();});
+addEventListener("hashchange",show);
 
 // 市場の開場状況（祝日は考慮しない目安）
 const MK=[["東京","Asia/Tokyo",[[540,690],[750,930]]],["NY","America/New_York",[[570,960]]]];
@@ -175,11 +242,9 @@ function mk(){
     return `<span class="pill${open?" open":""}"><span class="dot"></span>${n} ${open?"取引中":"休場"}</span>`;
   }).join("");
 }
-function stamp(){
-  document.getElementById("loaded").textContent=new Intl.DateTimeFormat("ja-JP",{timeZone:"Asia/Tokyo",month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"}).format(new Date())+" 読込";
-}
-function refresh(){loadQuotes();loadData();mk();stamp()}
-refresh();setInterval(mk,60000);
+function stamp(){document.getElementById("loaded").textContent=jst(new Date().toISOString(),{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"})+" 読込"}
+function refresh(){for(const e of document.querySelectorAll(".wb"))delete e.dataset.done;loadQuotes(true);loadData();mk();stamp()}
+show();loadData();mk();stamp();setInterval(mk,60000);
 document.getElementById("reload").addEventListener("click",refresh);
 let hiddenAt=0;
 document.addEventListener("visibilitychange",()=>{if(document.hidden)hiddenAt=Date.now();else if(hiddenAt&&Date.now()-hiddenAt>600000)refresh()});
