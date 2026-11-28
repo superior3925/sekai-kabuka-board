@@ -48,7 +48,9 @@ section{padding:22px 0 6px}
 h2{font:600 22px/1.2 "Source Serif 4","Noto Sans JP",serif;margin:0 0 12px;display:flex;align-items:baseline;gap:10px}
 h2 small{font:400 13px "Noto Sans JP",sans-serif;color:var(--sub)}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule)}
-.card{background:var(--bg);height:190px;position:relative}
+.card{background:var(--bg);height:212px;position:relative}
+.card .lb{position:absolute;top:0;left:0;right:0;height:26px;padding:5px 10px 0;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .wb{position:absolute;top:24px;left:0;right:0;bottom:0}
 .card .ph{position:absolute;inset:0;display:grid;place-items:center;color:var(--sub);font-size:13px;padding:8px;text-align:center}
 .card .tradingview-widget-container{position:absolute;inset:0}
 .quotes{background:var(--panel);padding:2px;border-radius:2px}
@@ -58,7 +60,7 @@ h2 small{font:400 13px "Noto Sans JP",sans-serif;color:var(--sub)}
 .tradingview-widget-copyright a{color:var(--sub)!important}
 .hide{display:none}
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.card{height:170px}.head{padding-top:10px}.quotes .box{height:520px}.seg{display:none}}
+@media(max-width:600px){.card{height:196px}.head{padding-top:10px}.quotes .box{height:520px}.seg{display:none}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
 </head>
@@ -92,16 +94,16 @@ h2 small{font:400 13px "Noto Sans JP",sans-serif;color:var(--sub)}
 <script>
 {
 const SECTIONS=[
-  {id:"jp",name:"日本",items:[["TVC:NI225","日経平均"],["TVC:TOPIX","TOPIX"],["CME:NIY1!","日経225先物(CME円建)"],["FX:USDJPY","ドル円"],["TVC:JP10Y","日本10年債利回り"],["TSE:1306","TOPIX連動ETF"],["TSE:7203","トヨタ自動車"],["TSE:8306","三菱UFJ"]]},
-  {id:"us",name:"米国",items:[["FOREXCOM:DJI","NYダウ"],["FOREXCOM:SPXUSD","S&P 500"],["FOREXCOM:NSXUSD","ナスダック100"],["CME_MINI:ES1!","S&P 500先物"],["TVC:VIX","VIX恐怖指数"],["TVC:DXY","ドル指数"],["TVC:US10Y","米10年債利回り"],["AMEX:IWM","ラッセル2000 ETF"]]},
-  {id:"eu",name:"欧州",items:[["INDEX:DEU40","ドイツ DAX"],["FOREXCOM:UKXGBP","英国 FTSE100"],["TVC:CAC40","フランス CAC40"],["TVC:SX5E","ユーロ・ストックス50"],["FX:EURJPY","ユーロ円"],["FX:GBPJPY","ポンド円"],["TVC:DE10Y","独10年債利回り"],["FX:EURUSD","ユーロドル"]]},
-  {id:"as",name:"アジア・新興国",items:[["TVC:HSI","香港 ハンセン"],["SSE:000001","上海総合"],["TVC:KOSPI","韓国 KOSPI"],["TWSE:TAIEX","台湾加権"],["BSE:SENSEX","インド SENSEX"],["TVC:STI","シンガポール STI"],["BMFBOVESPA:IBOV","ブラジル ボベスパ"],["FX_IDC:CNYJPY","人民元円"]]},
-  {id:"fx",name:"為替",items:[["FX:USDJPY","ドル円"],["FX:EURJPY","ユーロ円"],["FX:GBPJPY","ポンド円"],["FX:AUDJPY","豪ドル円"],["FX:EURUSD","ユーロドル"],["FX:GBPUSD","ポンドドル"],["FX_IDC:CNYJPY","人民元円"],["FX:MXNJPY","メキシコペソ円"]]},
-  {id:"cm",name:"商品",items:[["TVC:GOLD","金"],["TVC:SILVER","銀"],["TVC:PLATINUM","プラチナ"],["TVC:USOIL","WTI原油"],["TVC:UKOIL","ブレント原油"],["NYMEX:NG1!","天然ガス"],["COMEX:HG1!","銅"],["CBOT:ZC1!","トウモロコシ"]]},
-  {id:"bd",name:"金利",items:[["TVC:US10Y","米10年債"],["TVC:US02Y","米2年債"],["TVC:US30Y","米30年債"],["TVC:JP10Y","日本10年債"],["TVC:DE10Y","独10年債"],["TVC:GB10Y","英10年債"],["CBOT:ZN1!","米10年債先物"],["TVC:DXY","ドル指数"]]},
-  {id:"cr",name:"暗号資産",items:[["BITSTAMP:BTCUSD","ビットコイン(ドル)"],["BITFLYER:BTCJPY","ビットコイン(円)"],["BITSTAMP:ETHUSD","イーサリアム"],["COINBASE:SOLUSD","ソラナ"],["BITSTAMP:XRPUSD","XRP"],["COINBASE:DOGEUSD","ドージコイン"],["CRYPTOCAP:TOTAL","暗号資産 時価総額"],["CRYPTOCAP:BTC.D","BTCドミナンス"]]}
+  {id:"jp",name:"日本",note:"日経・TOPIXは大阪取引所の先物",items:[["OSE:NK2251!","日経225先物"],["OANDA:JP225YJPY","日経225(CFD)"],["OSE:TOPIX1!","TOPIX先物"],["FX:USDJPY","ドル円"],["AMEX:EWJ","日本株ETF(米国上場)"],["NYSE:TM","トヨタ(米ADR)"],["NYSE:SONY","ソニー(米ADR)"],["NYSE:MUFG","三菱UFJ(米ADR)"]]},
+  {id:"us",name:"米国",items:[["FOREXCOM:DJI","NYダウ"],["FOREXCOM:SPXUSD","S&P 500"],["FOREXCOM:NSXUSD","ナスダック100"],["OANDA:US2000USD","ラッセル2000"],["CAPITALCOM:VIX","VIX恐怖指数"],["CAPITALCOM:DXY","ドル指数"],["NASDAQ:NVDA","エヌビディア"],["NASDAQ:AAPL","アップル"]]},
+  {id:"eu",name:"欧州",items:[["FOREXCOM:GER40","ドイツ DAX"],["FOREXCOM:UKXGBP","英国 FTSE100"],["OANDA:FR40EUR","フランス CAC40"],["OANDA:EU50EUR","ユーロ・ストックス50"],["FX:EURJPY","ユーロ円"],["FX:GBPJPY","ポンド円"],["FX:EURUSD","ユーロドル"],["AMEX:VGK","欧州株ETF"]]},
+  {id:"as",name:"アジア・新興国",items:[["OANDA:HK33HKD","香港 ハンセン"],["OANDA:CN50USD","中国 A50"],["AMEX:EWT","台湾株ETF"],["AMEX:EWY","韓国株ETF"],["BATS:INDA","インド株ETF"],["OANDA:SG30SGD","シンガポール"],["OANDA:AU200AUD","豪州 ASX200"],["BMFBOVESPA:IBOV","ブラジル ボベスパ"]]},
+  {id:"fx",name:"為替",items:[["FX:USDJPY","ドル円"],["FX:EURJPY","ユーロ円"],["FX:GBPJPY","ポンド円"],["FX:AUDJPY","豪ドル円"],["FX:NZDJPY","NZドル円"],["FX:CADJPY","カナダドル円"],["FX:CHFJPY","スイスフラン円"],["FX_IDC:CNYJPY","人民元円"],["FX_IDC:MXNJPY","メキシコペソ円"],["OANDA:ZARJPY","南アランド円"],["FX:EURUSD","ユーロドル"],["FX:GBPUSD","ポンドドル"]]},
+  {id:"cm",name:"商品",items:[["OANDA:XAUUSD","金"],["OANDA:XAGUSD","銀"],["OANDA:XPTUSD","プラチナ"],["OANDA:WTICOUSD","WTI原油"],["OANDA:BCOUSD","ブレント原油"],["OANDA:NATGASUSD","天然ガス"],["OANDA:XCUUSD","銅"],["OANDA:CORNUSD","トウモロコシ"]]},
+  {id:"bd",name:"債券",note:"米国上場ETFの価格。価格↑＝利回り↓",items:[["NASDAQ:SHY","米短期債(1-3年)"],["NASDAQ:IEF","米中期債(7-10年)"],["NASDAQ:TLT","米長期債(20年超)"],["AMEX:LQD","米投資適格社債"]]},
+  {id:"cr",name:"暗号資産",items:[["BITSTAMP:BTCUSD","ビットコイン(ドル)"],["BITFLYER:BTCJPY","ビットコイン(円)"],["BITSTAMP:ETHUSD","イーサリアム(ドル)"],["BITFLYER:ETHJPY","イーサリアム(円)"],["COINBASE:SOLUSD","ソラナ"],["BITSTAMP:XRPUSD","XRP"],["CRYPTOCAP:TOTAL","暗号資産 時価総額"],["CRYPTOCAP:BTC.D","BTCドミナンス"]]}
 ];
-const RANGES=[["1D","1日"],["5D","5日"],["1M","1月"],["12M","1年"]];
+const RANGES=[["1D","1日"],["1M","1月"],["12M","1年"],["60M","5年"]];
 const BASE="https://s3.tradingview.com/external-embedding/embed-widget-";
 const dark=()=>matchMedia("(prefers-color-scheme: dark)").matches;
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
@@ -117,14 +119,16 @@ function widget(el,name,cfg){
   s.text=JSON.stringify(cfg);
   c.appendChild(s);el.appendChild(c);
 }
-function mini(el){
-  widget(el,"mini-symbol-overview",{symbol:el.dataset.s,width:"100%",height:"100%",locale:"ja",dateRange:range,colorTheme:dark()?"dark":"light",isTransparent:true,autosize:true,largeChartUrl:"",chartOnly:false,noTimeScale:false});
-  el.dataset.done=range;
+let q=[],busy=false;
+function pump(){if(busy)return;const el=q.shift();if(!el)return;busy=true;draw(el);setTimeout(()=>{busy=false;pump()},250)}
+function mini(el){el.dataset.done=range;if(!q.includes(el))q.push(el);pump()}
+function draw(el){
+  widget(el.querySelector(".wb"),"mini-symbol-overview",{symbol:el.dataset.s,width:"100%",height:"100%",locale:"ja",dateRange:range,colorTheme:dark()?"dark":"light",isTransparent:true,autosize:true,largeChartUrl:"",chartOnly:false,noTimeScale:false});
 }
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 const main=document.getElementById("main");
-main.innerHTML=SECTIONS.map(s=>`<section data-r="${s.id}"><h2>${esc(s.name)}</h2><div class="grid">${s.items.map(([sym,label])=>`<div class="card" data-s="${esc(sym)}"><div class="ph">${esc(label)}<br>読込中…</div></div>`).join("")}</div></section>`).join("");
+main.innerHTML=SECTIONS.map(s=>`<section data-r="${s.id}"><h2>${esc(s.name)}${s.note?` <small>${esc(s.note)}</small>`:""}</h2><div class="grid">${s.items.map(([sym,label])=>`<div class="card" data-s="${esc(sym)}"><div class="lb">${esc(label)}</div><div class="wb"><div class="ph">読込中…</div></div></div>`).join("")}</div></section>`).join("");
 
 const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){const el=e.target;if(el.dataset.done!==range)mini(el)}}},{rootMargin:"300px 0px"});
 const cards=[...main.querySelectorAll(".card")];
@@ -148,7 +152,7 @@ showRange();
 
 function ticker(){
   widget(document.getElementById("ticker"),"ticker-tape",{symbols:[
-    {proName:"TVC:NI225",title:"日経平均"},{proName:"FOREXCOM:DJI",title:"NYダウ"},{proName:"FOREXCOM:SPXUSD",title:"S&P 500"},{proName:"FOREXCOM:NSXUSD",title:"ナスダック100"},{proName:"FX:USDJPY",title:"ドル円"},{proName:"FX:EURJPY",title:"ユーロ円"},{proName:"TVC:US10Y",title:"米10年債"},{proName:"TVC:GOLD",title:"金"},{proName:"TVC:USOIL",title:"WTI原油"},{proName:"BITSTAMP:BTCUSD",title:"ビットコイン"}],
+    {proName:"OSE:NK2251!",title:"日経先物"},{proName:"FOREXCOM:DJI",title:"NYダウ"},{proName:"FOREXCOM:SPXUSD",title:"S&P 500"},{proName:"FOREXCOM:NSXUSD",title:"ナスダック100"},{proName:"FX:USDJPY",title:"ドル円"},{proName:"FX:EURJPY",title:"ユーロ円"},{proName:"CAPITALCOM:VIX",title:"VIX"},{proName:"OANDA:XAUUSD",title:"金"},{proName:"OANDA:WTICOUSD",title:"WTI原油"},{proName:"BITSTAMP:BTCUSD",title:"ビットコイン"}],
     showSymbolLogo:false,isTransparent:true,displayMode:"adaptive",colorTheme:dark()?"dark":"light",locale:"ja"});
 }
 function quotes(){
