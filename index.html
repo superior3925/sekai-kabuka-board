@@ -129,6 +129,20 @@ h1{font:600 18px/1 "Inter",var(--sans);letter-spacing:.32em;margin:0;margin-righ
 .st b small{display:block;font:400 10.5px/1.3 var(--mono);color:var(--faint)}
 .st b.up{color:var(--up)}.st b.down{color:var(--down)}
 
+/* 凡例・エラー表示・VIX水準 */
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;margin:10px 0 0;font-size:11px;color:var(--faint)}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend svg{color:var(--accent)}
+.lg-d{display:inline-grid;place-items:center;width:14px;height:14px;border-radius:3px;background:#ff9800;color:#fff;font:700 9.5px/1 var(--mono)}
+.lg-dash{display:inline-block;width:16px;border-top:1px dashed var(--sub)}
+.data-err{margin:10px 0 0;padding:8px 12px;border-radius:8px;font-size:12.5px;background:color-mix(in srgb,var(--down) 12%,transparent);color:var(--down);border:1px solid color-mix(in srgb,var(--down) 30%,transparent)}
+.lv{display:inline-block;vertical-align:middle;margin-left:8px;font:600 10.5px/18px var(--sans);padding:0 6px;border-radius:4px;letter-spacing:0}
+.lv-ok{background:color-mix(in srgb,var(--up) 15%,transparent);color:var(--up)}
+.lv-mid{background:color-mix(in srgb,#f59e0b 18%,transparent);color:light-dark(#b45309,#fbbf24)}
+.lv-hi{background:color-mix(in srgb,var(--down) 15%,transparent);color:var(--down)}
+/* スマホ用 tickers ウィジェット */
+.wb.tk{height:72px}
+
 /* 時価総額ランキング */
 .rk-meta{margin-top:20px;font:12px var(--mono);color:var(--faint)}
 .rk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:4px}
@@ -215,6 +229,10 @@ h1{font:600 18px/1 "Inter",var(--sans);letter-spacing:.32em;margin:0;margin-righ
   </nav>
   <span class="updated" id="updatedTop"></span>
 </div>
+<div class="wrap">
+  <p class="data-err" id="dataErr" role="status" hidden></p>
+  <p class="legend" aria-label="凡例"><span><b class="lg-d">D</b><b class="lg-d">遅</b>遅延データ（TradingView・約15〜20分遅れ）</span><span><i class="lg-dash"></i>最高値（為替・VIXは1年高値）</span><span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 7h10M7 17h10M14 4l3 3-3 3M10 14l-3 3 3 3"/></svg>指数と連動投信のペア</span></p>
+</div>
 <main class="wrap">
   <section class="panel" id="p-main"></section>
   <section class="panel" id="p-stocks" hidden></section>
@@ -230,6 +248,8 @@ h1{font:600 18px/1 "Inter",var(--sans);letter-spacing:.32em;margin:0;margin-righ
     <div class="body">
       <p>現在値は <a href="https://jp.tradingview.com/" rel="noopener">TradingView</a> の無料ウィジェットから、ページを開くたびに取得しています。S&amp;P 500・NASDAQ100はほぼ24時間取引されるCFDの値、TOPIX・日経平均は大阪取引所の先物（夜間取引を含む）の値です。米国株・ETFは米国の取引時間外は直近の終値です。一部は15〜20分遅れることがあります。</p>
       <p>日本株とサムスン電子はTradingViewの無料ウィジェットで表示できないため、Yahoo Financeの株価（約20分遅れ）を東京の取引時間中は約20分ごと、それ以外は1時間ごとに自動取得しています。カードに取得時刻を表示しています。</p>
+      <p>VIX（恐怖指数）はS&amp;P 500のオプション価格から算出される、今後30日の株価変動の予想値です。TradingViewの無料ウィジェットでは表示できないため、Yahoo Financeの値を日本株と同じ間隔で自動取得しています。水準の目安は、20未満が平常、20〜30がやや警戒、30以上が警戒です。</p>
+      <p>スマホなど画面幅が狭いときは、文字が重ならないよう現在値を2段組みのウィジェットで表示します。</p>
       <p>投信の基準価額は1日1回の公表値で、みんかぶの掲載値を自動取得しています。前日比は前営業日の基準価額との差です。</p>
       <p>チャートは直近1年の終値（投信は基準価額）で、点線は最高値です。最高値が1年の値動きから大きく離れている場合は、チャート上端に「↑」付きで表示します。為替の点線は直近1年の高値です。TOPIXのチャートは連動ETF(1306)の値動きを指数の水準に換算したものです。</p>
       <p>年初来リターン・最高値・最高値からの乖離は自動計算しています（いずれも終値ベース、年初来は前年最終営業日の終値との比較）。株価指数・個別株・ETF・商品・ビットコインはYahoo Financeで取得できる全期間の最高値（株式分割調整後）です。S&amp;P 500・NASDAQ100・日経平均・TOPIXは先物やCFDではなく指数そのものの値で計算しています。投信の最高値・チャートは投資信託協会の投信総合検索ライブラリーの基準価額から求めています。</p>
@@ -247,7 +267,8 @@ const SECTIONS=[
     {pair:"S&P 500",items:[{s:"FOREXCOM:SPXUSD",m:"SPX",n:"S&P 500",t:"CFD"},{f:"03311187",n:"eMAXIS Slim 米国株式(S&P500)"}]},
     {pair:"NASDAQ100",items:[{s:"FOREXCOM:NSXUSD",m:"NDX",n:"NASDAQ100",t:"CFD"},{f:"9I314241",n:"楽天・プラス・NASDAQ-100"}]},
     {pair:"NASDAQ100 2倍",items:[{s:"AMEX:QLD",m:"QLD",n:"QLD",t:"2倍ETF"},{f:"AY311247",n:"auAMレバレッジNASDAQ100"}]},
-    {s:"NASDAQ:TQQQ",m:"TQQQ",n:"TQQQ",t:"3倍ETF"}
+    {s:"NASDAQ:TQQQ",m:"TQQQ",n:"TQQQ",t:"3倍ETF"},
+    {v:"VIX",n:"VIX 恐怖指数",t:"変動予想"}
   ]},
   {name:"日本",items:[
     {s:"OSE:TOPIX1!",m:"TOPIX",n:"TOPIX",t:"先物"},
@@ -293,10 +314,10 @@ const QB=attr=>`<div class="qb" ${attr}><div class="px num">—</div><div class=
 const WB=s=>`<div class="wb" data-s="${esc(s)}"><div class="ph"></div></div>`;
 const ST=k=>`<div class="ch" data-k="${k}"></div><div class="st" data-k="${k}"><span>年初来<b>—</b></span><span>最高値から<b>—</b></span></div>`;
 function card(it,ind){
-  const key=it.f?"f:"+it.f:it.m?"m:"+it.m:"k:"+it.k;
+  const key=it.f?"f:"+it.f:it.v?"m:"+it.v:it.m?"m:"+it.m:"k:"+it.k;
   return `<article class="card">${ind?`<div class="ind">${esc(ind)}</div>`:""}
   <div class="lb"><span class="nm" title="${esc(it.n)}">${esc(it.n)}</span>${it.f?TAG("投信","fund"):TAG(it.t)}</div>
-  ${it.f?QB(`data-f="${esc(it.f)}"`):it.d?QB(`data-d="${esc(it.k)}"`):WB(it.s)}
+  ${it.f?QB(`data-f="${esc(it.f)}"`):it.d?QB(`data-d="${esc(it.k)}"`):it.v?QB(`data-m="${esc(it.v)}"`):WB(it.s)}
   ${ST(esc(key))}
 </article>`;
 }
@@ -307,17 +328,30 @@ document.getElementById("p-main").innerHTML=SECTIONS.map(sec=>`<div class="sec">
 
 document.getElementById("p-stocks").innerHTML=STOCKS.map(r=>`<div class="region"><h2>${esc(r.region)}</h2>`+r.groups.map(g=>`<div class="sec"><h3 class="sec-h">${esc(g.name)}</h3><div class="grid">`+g.items.map(it=>card(it)).join("")+`</div></div>`).join("")+`</div>`).join("");
 
-// TradingView single-quote: 表示中のタブだけ、1銘柄ずつ順番に読み込む
+// TradingView: 表示中のタブだけ、1銘柄ずつ順番に読み込む
+// カード幅が狭い画面（スマホ2列）では single-quote だと文字が重なるため、2段組みの tickers ウィジェットを使う
+const NARROW=matchMedia("(max-width:640px)");
 let q=[],busy=false;
 function pump(){if(busy)return;const el=q.shift();if(!el)return;busy=true;draw(el);setTimeout(()=>{busy=false;pump()},150)}
 function draw(el){
   el.innerHTML="";
   const c=document.createElement("div");c.className="tradingview-widget-container";
   const w=document.createElement("div");w.className="tradingview-widget-container__widget";c.appendChild(w);
-  const s=document.createElement("script");s.src="https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js";s.async=true;
-  s.text=JSON.stringify({symbol:el.dataset.s,width:"100%",isTransparent:true,colorTheme:dark()?"dark":"light",locale:"ja",largeChartUrl:""});
+  const s=document.createElement("script");s.async=true;
+  const theme=dark()?"dark":"light",sym=el.dataset.s;
+  if(NARROW.matches){
+    s.src="https://s3.tradingview.com/external-embedding/embed-widget-tickers.js";
+    s.text=JSON.stringify({symbols:[{proName:sym,title:sym.split(":")[1]}],isTransparent:true,showSymbolLogo:false,colorTheme:theme,locale:"ja",largeChartUrl:""});
+    el.classList.add("tk");
+  }else{
+    s.src="https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js";
+    s.text=JSON.stringify({symbol:sym,width:"100%",isTransparent:true,colorTheme:theme,locale:"ja",largeChartUrl:""});
+    el.classList.remove("tk");
+  }
   c.appendChild(s);el.appendChild(c);el.dataset.done="1";
 }
+// 画面幅がスマホ⇔PCで切り替わったらウィジェットを描き直す
+NARROW.addEventListener("change",()=>{for(const e of document.querySelectorAll(".wb"))delete e.dataset.done;loadQuotes(true)});
 const panel=()=>document.querySelector(".panel:not([hidden])");
 function loadQuotes(force){
   const els=[...panel().querySelectorAll(".wb")].filter(e=>force||!e.dataset.done);
@@ -361,10 +395,31 @@ function drawChart(el,r,kind){
 <span class="rng">${r.listed&&r.ytd==null?"上場来":"1年"}</span>`;
 }
 
+// データ取得: 2つのURLを最大3巡試す。全部失敗したら前回この端末で読み込めたデータを使う
+const CACHE_KEY="meridian-data";
+async function fetchJson(urls){
+  for(let round=0;round<3;round++){
+    for(const u of urls){
+      try{
+        const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),10000);
+        const r=await fetch(u+"?t="+Date.now(),{cache:"no-store",signal:ctl.signal});clearTimeout(tm);
+        if(r.ok){const j=await r.json();if(j&&typeof j==="object")return j}
+      }catch(e){}
+    }
+    await new Promise(s=>setTimeout(s,1500*(round+1)));
+  }
+  return null;
+}
 async function loadData(){
-  let data=null;
-  for(const u of DATA_URLS){
-    try{const r=await fetch(u+"?t="+Date.now(),{cache:"no-store"});if(r.ok){data=await r.json();break}}catch(e){}
+  let data=await fetchJson(DATA_URLS);
+  const err=document.getElementById("dataErr");
+  if(data){
+    try{localStorage.setItem(CACHE_KEY,JSON.stringify(data))}catch(e){}
+    err.hidden=true;
+  }else{
+    try{data=JSON.parse(localStorage.getItem(CACHE_KEY)||"null")}catch(e){data=null}
+    err.hidden=false;
+    err.textContent=data?"最新データを読み込めなかったため、前回読み込んだデータを表示しています。「更新」で再試行できます。":"データを読み込めませんでした。通信状況を確認して「更新」を押してください。";
   }
   const fx=data&&data.markets&&data.markets.USDJPY&&data.markets.USDJPY.price;
   if(fx&&fx!==usdjpy){usdjpy=fx;if(!document.getElementById("p-rank").hidden)loadRanking()}
@@ -388,6 +443,21 @@ async function loadData(){
     px.textContent=fmt(r.price,dg);px.insertAdjacentHTML("beforeend",`<small>${esc(CUR[r.currency]||r.currency||"")}</small>`);
     if(r.change!=null){const c=Number(r.change);chg.className="chg "+cls(c);chg.textContent=`${c>0?"+":""}${fmt(c,dg)} (${sgn(r.pct)})`}
     asof.textContent=r.time?`${jst(r.time,{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"})} 時点`:`${r.asof} 終値`;
+  }
+  // VIXなど TradingViewで表示できない市場銘柄（Yahooの値）
+  for(const el of document.querySelectorAll(".qb[data-m]")){
+    const r=data&&data.markets&&data.markets[el.dataset.m];
+    const px=el.querySelector(".px"),chg=el.querySelector(".chg"),asof=el.querySelector(".asof");
+    if(!r||r.price==null){px.textContent="—";chg.textContent="";asof.textContent="値を取得できませんでした";continue}
+    px.textContent=fmt(r.price,2);
+    if(r.change!=null){const c=Number(r.change);chg.className="chg "+cls(c);chg.textContent=`${c>0?"+":""}${fmt(c,2)} (${sgn(r.pct)})`}
+    const t=r.time?`${jst(r.time,{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"})} 時点`:`${r.asof} 終値`;
+    if(el.dataset.m==="VIX"){
+      // 目安: 20未満は平常、20〜30はやや警戒、30以上は警戒
+      const v=r.price,lv=v<20?["平常","lv-ok"]:v<30?["やや警戒","lv-mid"]:["警戒","lv-hi"];
+      px.insertAdjacentHTML("beforeend",`<span class="lv ${lv[1]}">${lv[0]}</span>`);
+    }
+    asof.textContent=t;
   }
   // チャート・年初来・最高値からの乖離
   const src=kind=>data&&(kind==="f"?data.funds:kind==="k"?data.stocks:data.markets);
@@ -436,8 +506,7 @@ function rkList(list,jp){
 </li>`).join("");
 }
 async function loadRanking(){
-  let d=null;
-  for(const u of RK_URLS){try{const r=await fetch(u+"?t="+Date.now(),{cache:"no-store"});if(r.ok){d=await r.json();break}}catch(e){}}
+  const d=await fetchJson(RK_URLS);
   const meta=document.getElementById("rkMeta");
   if(!d){meta.textContent="ランキングを取得できませんでした";return}
   document.getElementById("rkWorld").innerHTML=rkList(d.world,false);

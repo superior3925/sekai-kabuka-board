@@ -21,6 +21,7 @@ MARKETS = {
     "BTC":    ["BTC-USD"],
     "USDJPY": ["JPY=X"],
     "EURJPY": ["EURJPY=X"],
+    "VIX":    ["^VIX"],
 }
 
 # 個別株（キー: Yahooシンボル）。ipo: 今年上場した銘柄の公開価格（上場来の計算用）
@@ -35,7 +36,7 @@ STOCKS = {
 }
 IPO = {"ANT": [83.0, "2026/11/19"], "SPCX": [135.0, "2026/06/12"]}
 
-WINDOW = {"USDJPY": 365, "EURJPY": 365}   # 為替は直近1年の高値
+WINDOW = {"USDJPY": 365, "EURJPY": 365, "VIX": 365}   # 為替・VIXは直近1年の高値
 
 # TOPIX は Yahoo に指数がないため別途取得（2025年末・最高値は公表値）
 TOPIX_SEED = {"ybase": [3408.97, "2025/12/30"], "ath": [4183.56, "2026/10/06"]}
@@ -387,14 +388,20 @@ def main():
         done = False
         for sym in syms:
             try:
-                series, price, pdate = yahoo(sym)
+                series, price, pdate, meta = yahoo_meta(sym)
                 s = stats(series, price, pdate, window_days=WINDOW.get(key))
                 s["chart"] = chart(series, price, pdate)
                 if WINDOW.get(key):
                     s["window"] = WINDOW[key]
                 s["symbol"] = sym
-                if key == "TOPIX":
-                    s["proxy"] = "1306"
+                # 前日比と取得時刻（VIXなどTradingViewで表示できない銘柄のカードで使う）
+                prevs = [c for d, c in series if d < pdate]
+                if prevs:
+                    s["change"] = round(price - prevs[-1], 4)
+                    s["pct"] = r4(price / prevs[-1] - 1)
+                if meta.get("regularMarketTime"):
+                    s["time"] = (datetime.datetime.fromtimestamp(meta["regularMarketTime"], datetime.timezone.utc)
+                                 .strftime("%Y-%m-%dT%H:%M:%SZ"))
                 out["markets"][key] = s
                 print(f"[market] {key} {sym}: {s}")
                 done = True
