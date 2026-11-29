@@ -5,10 +5,18 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#eef1f5" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0a101c" media="(prefers-color-scheme: dark)">
-<title>世界の株価ボード</title>
+<title>MERIDIAN — 世界の株価ボード</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MERIDIAN">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@600&family=IBM+Plex+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /*
 世界の株価ボード — 落ち着いた金融端末風
@@ -44,11 +52,13 @@ button{font:inherit;color:inherit}
 .num{font-family:var(--mono);font-variant-numeric:tabular-nums}
 
 /* ヘッダー */
-.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:20;padding-top:env(safe-area-inset-top);background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;gap:12px 16px;min-height:56px;flex-wrap:wrap;padding-block:8px}
 .brand{display:flex;align-items:center;gap:10px;margin-right:auto}
-.logo{width:8px;height:22px;border-radius:2px;background:var(--accent);flex:none}
-h1{font:700 16px/1.2 var(--sans);letter-spacing:.06em;margin:0}
+.logo{width:34px;height:34px;flex:none;border-radius:9px;box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 25%,transparent)}
+.brand-t{display:flex;flex-direction:column;line-height:1}
+h1{font:600 18px/1 "Inter",var(--sans);letter-spacing:.32em;margin:0;margin-right:-.32em;background:linear-gradient(90deg,var(--ink),color-mix(in srgb,var(--accent) 70%,var(--ink)));-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand-s{font:500 10.5px/1 var(--sans);letter-spacing:.2em;color:var(--sub);margin-top:5px}
 .meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--sub)}
 .mk{display:flex;gap:6px}
 .pill{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 9px;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--sub);white-space:nowrap;font:500 11.5px var(--mono);letter-spacing:.02em}
@@ -119,6 +129,30 @@ h1{font:700 16px/1.2 var(--sans);letter-spacing:.06em;margin:0}
 .st b small{display:block;font:400 10.5px/1.3 var(--mono);color:var(--faint)}
 .st b.up{color:var(--up)}.st b.down{color:var(--down)}
 
+/* 時価総額ランキング */
+.rk-meta{margin-top:20px;font:12px var(--mono);color:var(--faint)}
+.rk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:4px}
+.rk-box .sec-h{margin-top:18px}
+.rk-note{font:500 11px var(--sans);letter-spacing:0;color:var(--faint);order:3}
+.rk{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.rk li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:4px 12px;padding:11px 14px;border-top:1px solid var(--line)}
+.rk li:first-child{border-top:0}
+.rk .no{font:600 20px/1 var(--mono);color:var(--sub);display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.rk li:nth-child(-n+3) .no{color:var(--accent)}
+.rk .mv{font:500 10px/1 var(--mono)}
+.rk .mv.up{color:var(--up)}.rk .mv.down{color:var(--down)}.rk .mv.same{color:var(--faint)}
+.rk .co{display:flex;flex-direction:column;gap:3px}
+.rk .nm{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rk .sub{font:11px var(--mono);color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rk .rbar{height:3px;border-radius:2px;background:var(--surface-2);overflow:hidden;margin-top:3px}
+.rk .rbar i{display:block;height:100%;background:var(--accent);opacity:.75;border-radius:inherit}
+.rk .cap{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+.rk .usd{font:600 15px/1 var(--mono);white-space:nowrap}
+.rk .jpy{font:11px/1 var(--mono);color:var(--sub);white-space:nowrap}
+.rk .wr{font:600 11px/18px var(--mono);padding:0 6px;border-radius:4px;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);white-space:nowrap}
+.rk .wr.out{background:var(--surface-2);color:var(--faint)}
+@media(max-width:860px){.rk-grid{grid-template-columns:minmax(0,1fr);gap:0}}
+
 /* 注記 */
 .note{margin:36px 0 28px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);font-size:12.5px;color:var(--sub)}
 .note summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;font-weight:700;color:var(--ink)}
@@ -136,7 +170,10 @@ h1{font:700 16px/1.2 var(--sans);letter-spacing:.06em;margin:0}
   .meta{width:100%;flex-wrap:nowrap;justify-content:space-between}
   #loaded{margin-left:auto}
   .pill{padding:0 7px;font-size:10.5px}
-  .tabs{flex:1}.tabs button{flex:1}
+  .tabs{flex:1;gap:0}.tabs button{flex:1;padding:0 4px;font-size:13px;white-space:nowrap}
+  .rk li{grid-template-columns:30px minmax(0,1fr) auto;padding:10px 12px;gap:3px 10px}
+  .rk .no{font-size:17px}
+  .rk .nm{font-size:13px}
   .updated{display:none}
   .grid{gap:8px}
   .pair{gap:8px;padding:24px 6px 6px;margin:0 -6px}
@@ -157,7 +194,10 @@ h1{font:700 16px/1.2 var(--sans);letter-spacing:.06em;margin:0}
 <body>
 <header class="top">
   <div class="wrap bar">
-    <div class="brand"><span class="logo" aria-hidden="true"></span><h1>世界の株価ボード</h1></div>
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="lgbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#13284a"/><stop offset="1" stop-color="#070d19"/></linearGradient><linearGradient id="lgln" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2dd4bf"/><stop offset="1" stop-color="#5ee0f5"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#lgbg)"/><g fill="none" stroke="#5ee0f5" stroke-opacity=".3" stroke-width="12"><circle cx="256" cy="256" r="150"/><ellipse cx="256" cy="256" rx="62" ry="150"/><path d="M106 256h300"/></g><path d="M256 106v300" stroke="#5ee0f5" stroke-opacity=".55" stroke-width="12" stroke-linecap="round"/><path d="M112 336l84-72 56 44 132-128" fill="none" stroke="url(#lgln)" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/><circle cx="384" cy="180" r="24" fill="#5ee0f5"/></svg>
+      <div class="brand-t"><h1>MERIDIAN</h1><span class="brand-s">世界の株価ボード</span></div>
+    </div>
     <div class="meta">
       <div class="mk" id="mk"></div>
       <span id="loaded">読込中…</span>
@@ -169,12 +209,20 @@ h1{font:700 16px/1.2 var(--sans);letter-spacing:.06em;margin:0}
   <nav class="tabs" id="tabs" role="tablist" aria-label="表示切替">
     <button type="button" role="tab" data-v="main">主要指標・投信</button>
     <button type="button" role="tab" data-v="stocks">個別株</button>
+    <button type="button" role="tab" data-v="rank">時価総額</button>
   </nav>
   <span class="updated" id="updatedTop"></span>
 </div>
 <main class="wrap">
   <section class="panel" id="p-main"></section>
   <section class="panel" id="p-stocks" hidden></section>
+  <section class="panel" id="p-rank" hidden>
+    <div class="rk-meta" id="rkMeta">読込中…</div>
+    <div class="rk-grid">
+      <div class="rk-box"><h2 class="sec-h">世界 TOP 10</h2><ol class="rk" id="rkWorld"></ol></div>
+      <div class="rk-box"><h2 class="sec-h">日本 TOP 10<span class="rk-note">右端は世界での順位</span></h2><ol class="rk" id="rkJapan"></ol></div>
+    </div>
+  </section>
   <details class="note">
     <summary>データについて</summary>
     <div class="body">
@@ -183,6 +231,7 @@ h1{font:700 16px/1.2 var(--sans);letter-spacing:.06em;margin:0}
       <p>投信の基準価額は1日1回の公表値で、みんかぶの掲載値を自動取得しています。前日比は前営業日の基準価額との差です。</p>
       <p>チャートは直近1年の終値（投信は基準価額）で、点線は最高値です。最高値が1年の値動きから大きく離れている場合は、チャート上端に「↑」付きで表示します。為替の点線は直近1年の高値です。TOPIXのチャートは連動ETF(1306)の値動きを指数の水準に換算したものです。</p>
       <p>年初来リターン・最高値・最高値からの乖離は自動計算しています（いずれも終値ベース、年初来は前年最終営業日の終値との比較）。株価指数・個別株・ETF・商品・ビットコインはYahoo Financeで取得できる全期間の最高値（株式分割調整後）です。S&amp;P 500・NASDAQ100・日経平均・TOPIXは先物やCFDではなく指数そのものの値で計算しています。投信の最高値・チャートは投資信託協会の投信総合検索ライブラリーの基準価額から求めています。</p>
+      <p>時価総額ランキングは <a href="https://companiesmarketcap.com/" rel="noopener">companiesmarketcap.com</a> の米ドル建て時価総額を1日1回（日本時間7時以降の最初の更新時）取得しています。円換算はその時点のドル円レートによる目安です。順位の横の▲▼は前日からの変化です。日本の上位10社には世界での順位を表示し、100位より下は「100位圏外」とまとめています。</p>
       <p id="fundsMeta"></p>
     </div>
   </details>
@@ -315,6 +364,8 @@ async function loadData(){
   for(const u of DATA_URLS){
     try{const r=await fetch(u+"?t="+Date.now(),{cache:"no-store"});if(r.ok){data=await r.json();break}}catch(e){}
   }
+  const fx=data&&data.markets&&data.markets.USDJPY&&data.markets.USDJPY.price;
+  if(fx&&fx!==usdjpy){usdjpy=fx;if(!document.getElementById("p-rank").hidden)loadRanking()}
   // 投信の基準価額
   for(const el of document.querySelectorAll(".qb[data-f]")){
     const f=data&&data.funds&&data.funds[el.dataset.f];
@@ -360,17 +411,51 @@ async function loadData(){
   }
 }
 
-// タブ（#stocks で個別株を直接開ける）
+// 時価総額ランキング（ranking.json、1日1回更新）
+const RK_URLS=LOCAL?["ranking.json",RAW.replace("data.json","ranking.json")]:[RAW.replace("data.json","ranking.json"),"ranking.json"];
+let usdjpy=null;
+function capFmt(v){ // 1兆ドル以上は兆ドル、未満は億ドル
+  return v>=1e12?`$${fmt(v/1e12,2)}兆`:`$${fmt(v/1e8,0)}億`;
+}
+function jpyFmt(v){if(!usdjpy)return"";const y=v*usdjpy;return y>=1e12?`約${fmt(y/1e12,y>=1e14?0:1)}兆円`:`約${fmt(y/1e8,0)}億円`}
+function mv(r){
+  if(r.prevRank==null)return"";
+  const d=r.prevRank-r.rank;
+  return d>0?`<span class="mv up">▲${d}</span>`:d<0?`<span class="mv down">▼${-d}</span>`:`<span class="mv same">―</span>`;
+}
+function rkList(list,jp){
+  const top=list.length?list[0].cap:1;
+  return list.map((r,i)=>`<li>
+  <span class="no">${jp?i+1:r.rank}${mv(r)}</span>
+  <span class="co"><span class="nm" title="${esc(r.name)}">${esc(r.ja)}</span>
+    <span class="sub">${esc(r.code||r.symbol)}${jp?"":" · "+esc(r.country)}</span>
+    <span class="rbar"><i style="width:${(r.cap/top*100).toFixed(1)}%"></i></span></span>
+  <span class="cap"><span class="usd">${capFmt(r.cap)}</span><span class="jpy">${jpyFmt(r.cap)}</span>${jp?(r.rank<=100?`<span class="wr">世界 ${r.rank}位</span>`:`<span class="wr out">世界 100位圏外</span>`):""}</span>
+</li>`).join("");
+}
+async function loadRanking(){
+  let d=null;
+  for(const u of RK_URLS){try{const r=await fetch(u+"?t="+Date.now(),{cache:"no-store"});if(r.ok){d=await r.json();break}}catch(e){}}
+  const meta=document.getElementById("rkMeta");
+  if(!d){meta.textContent="ランキングを取得できませんでした";return}
+  document.getElementById("rkWorld").innerHTML=rkList(d.world,false);
+  // 日本の順位は国内での順位（左）と世界での順位（右）
+  for(const r of d.japan)r.prevRank=null;
+  document.getElementById("rkJapan").innerHTML=rkList(d.japan,true);
+  meta.innerHTML=`${esc(d.date)} 時点 · 1日1回更新 · 出典 <a href="https://companiesmarketcap.com/" rel="noopener">companiesmarketcap.com</a>${usdjpy?` · 円換算 1ドル=${fmt(usdjpy,2)}円`:""}`;
+}
+
+// タブ（#stocks / #rank で直接開ける）
 const tabs=document.getElementById("tabs");
+const VIEWS=["main","stocks","rank"];
 function show(){
-  const v=location.hash==="#stocks"?"stocks":"main";
+  const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:"main";
   for(const b of tabs.children)b.setAttribute("aria-selected",b.dataset.v===v);
-  document.getElementById("p-main").hidden=v!=="main";
-  document.getElementById("p-stocks").hidden=v!=="stocks";
-  loadQuotes(false);
+  for(const x of VIEWS)document.getElementById("p-"+x).hidden=x!==v;
+  if(v==="rank")loadRanking();else loadQuotes(false);
 }
 tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
-  if(b.dataset.v==="stocks")location.hash="stocks";else history.replaceState(null,"",location.pathname+location.search);show();});
+  if(b.dataset.v!=="main")location.hash=b.dataset.v;else history.replaceState(null,"",location.pathname+location.search);show();});
 addEventListener("hashchange",show);
 
 // 市場の開場状況（祝日は考慮しない目安）
@@ -384,7 +469,7 @@ function mk(){
   }).join("");
 }
 function stamp(){document.getElementById("loaded").textContent=jst(new Date().toISOString(),{hour:"2-digit",minute:"2-digit"})+" 読込"}
-function refresh(){for(const e of document.querySelectorAll(".wb"))delete e.dataset.done;loadQuotes(true);loadData();mk();stamp()}
+function refresh(){for(const e of document.querySelectorAll(".wb"))delete e.dataset.done;if(document.getElementById("p-rank").hidden)loadQuotes(true);else loadRanking();loadData();mk();stamp()}
 show();loadData();mk();stamp();setInterval(mk,60000);
 const rb=document.getElementById("reload");
 rb.addEventListener("click",()=>{rb.classList.remove("spin");void rb.offsetWidth;rb.classList.add("spin");refresh()});

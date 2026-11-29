@@ -3,7 +3,7 @@
 - 市場銘柄: Yahoo Finance の日足から 現在値 / 年初来リターン / 最高値(終値ベース) / 最高値からの乖離
 - 投信: マネックス証券・みんかぶの基準価額、楽天証券の設定来高値、Yahoo Finance の日足（取れれば）
 """
-import json, re, html, unicodedata, urllib.request, urllib.parse, datetime, time, traceback
+import csv, io, json, re, html, unicodedata, urllib.request, urllib.parse, datetime, time, traceback
 
 JST = datetime.timezone(datetime.timedelta(hours=9))
 NOW = datetime.datetime.now(JST)
@@ -291,7 +291,89 @@ def parse_date(s):
     return datetime.datetime.strptime(s, "%Y/%m/%d").date()
 
 
+# ---------- 時価総額ランキング（1日1回: ranking.json） ----------
+# 日本語名（なければ英語名のまま表示）
+JA_NAMES = {
+    "Apple": "アップル", "Microsoft": "マイクロソフト", "NVIDIA": "エヌビディア", "Alphabet (Google)": "アルファベット(グーグル)",
+    "Amazon": "アマゾン", "TSMC": "TSMC", "SpaceX": "スペースX", "Saudi Aramco": "サウジアラムコ",
+    "Meta Platforms (Facebook)": "メタ", "Tesla": "テスラ", "Broadcom": "ブロードコム", "Eli Lilly": "イーライリリー",
+    "Berkshire Hathaway": "バークシャー・ハサウェイ", "Anthropic": "アンソロピック", "Walmart": "ウォルマート",
+    "Samsung": "サムスン電子", "JPMorgan Chase": "JPモルガン・チェース", "Visa": "ビザ", "Micron Technology": "マイクロン",
+    "AMD": "AMD", "Oracle": "オラクル", "Tencent": "テンセント", "Netflix": "ネットフリックス", "Palantir": "パランティア",
+    "Mastercard": "マスターカード", "Exxon Mobil": "エクソンモービル", "Johnson & Johnson": "ジョンソン・エンド・ジョンソン",
+    "SK Hynix": "SKハイニックス", "ASML": "ASML", "Costco": "コストコ", "OpenAI": "オープンAI",
+    "Toyota": "トヨタ自動車", "Mitsubishi UFJ Financial": "三菱UFJフィナンシャル・グループ", "Fast Retailing": "ファーストリテイリング",
+    "Sony": "ソニーグループ", "Sumitomo Mitsui Financial Group": "三井住友フィナンシャルグループ", "Recruit": "リクルートHD",
+    "Hitachi": "日立製作所", "Advantest": "アドバンテスト", "Mitsubishi Corporation": "三菱商事", "Tokyo Electron": "東京エレクトロン",
+    "Mizuho Financial Group": "みずほフィナンシャルグループ", "Keyence": "キーエンス", "SoftBank Group Corp.": "ソフトバンクグループ",
+    "Tokio Marine": "東京海上HD", "Nintendo": "任天堂", "Mitsui & Co.": "三井物産", "ITOCHU": "伊藤忠商事", "KDDI": "KDDI",
+    "Nippon Telegraph & Telephone": "NTT", "Chugai Pharmaceutical": "中外製薬", "Daiichi Sankyō": "第一三共",
+    "Shin-Etsu Chemical": "信越化学工業", "Honda": "本田技研工業", "Mitsubishi Heavy Industries": "三菱重工業",
+    "Kioxia": "キオクシア", "SoftBank Corp.": "ソフトバンク", "Takeda Pharmaceutical": "武田薬品工業",
+    "Seven & i Holdings": "セブン&アイHD", "Fujitsu": "富士通", "NEC": "NEC", "Oriental Land": "オリエンタルランド",
+    "Hoya": "HOYA", "Murata Manufacturing": "村田製作所", "Denso": "デンソー", "Japan Tobacco": "日本たばこ産業",
+    "Sumitomo Mitsui Trust": "三井住友トラスト", "Mitsubishi Electric": "三菱電機", "Marubeni": "丸紅",
+}
+# 米国ADRのシンボル → 東証コード
+JP_CODES = {"TM": "7203", "MUFG": "8306", "SONY": "6758", "SMFG": "8316", "MFG": "8411", "HMC": "7267", "TAK": "4502", "NTTYY": "9432"}
+COUNTRY_JA = {"United States": "米国", "Japan": "日本", "Taiwan": "台湾", "Saudi Arabia": "サウジアラビア", "South Korea": "韓国",
+              "China": "中国", "Netherlands": "オランダ", "Germany": "ドイツ", "France": "フランス", "Switzerland": "スイス",
+              "United Kingdom": "英国", "Denmark": "デンマーク", "India": "インド", "Canada": "カナダ", "Hong Kong": "香港"}
+
+
+def market_caps():
+    """companiesmarketcap.com の全上場企業CSV（時価総額順）"""
+    t = get("https://companiesmarketcap.com/?download=csv")
+    rows = []
+    for r in csv.DictReader(io.StringIO(t)):
+        try:
+            rows.append({"rank": int(r["Rank"]), "name": r["Name"], "symbol": r["Symbol"],
+                         "cap": float(r["marketcap"]), "price": float(r["price (USD)"]), "country": r["country"]})
+        except (KeyError, ValueError):
+            continue
+    rows.sort(key=lambda x: x["rank"])
+    if len(rows) < 1000 or rows[0]["rank"] != 1:
+        raise ValueError(f"marketcap: unexpected csv ({len(rows)} rows)")
+    return rows
+
+
+def ranking():
+    """1日1回（日本時間7時以降の最初の実行）だけ更新。前日の順位も残して順位の上下を出す"""
+    try:
+        with open("ranking.json", encoding="utf-8") as f:
+            old = json.load(f)
+    except Exception:
+        old = {}
+    today = ymd(NOW.date())
+    if old.get("date") == today or NOW.hour < 7:
+        print(f"[rank] skip (date={old.get('date')})")
+        return
+    rows = market_caps()
+    prev = {x["name"]: x["rank"] for x in old.get("world", []) + old.get("japan", [])}
+
+    def rec(x):
+        sym = x["symbol"]
+        code = JP_CODES.get(sym) or (sym[:-2] if sym.endswith(".T") else None) if x["country"] == "Japan" else None
+        return {"rank": x["rank"], "name": x["name"], "ja": JA_NAMES.get(x["name"], x["name"]),
+                "symbol": sym, "code": code, "country": COUNTRY_JA.get(x["country"], x["country"]),
+                "cap": round(x["cap"]), "price": x["price"], "prevRank": prev.get(x["name"])}
+
+    out = {"date": today, "updated": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+           "source": "companiesmarketcap.com", "total": len(rows),
+           "world": [rec(x) for x in rows[:10]],
+           "japan": [rec(x) for x in rows if x["country"] == "Japan"][:10]}
+    with open("ranking.json", "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, indent=1)
+        f.write("\n")
+    print(f"[rank] updated: world #1 {out['world'][0]['name']}, japan #1 {out['japan'][0]['name']} (global {out['japan'][0]['rank']})")
+
+
 def main():
+    try:
+        ranking()
+    except Exception as e:
+        print(f"[rank] ERROR {e}")
+
     try:
         with open("data.json", encoding="utf-8") as f:
             old = json.load(f)

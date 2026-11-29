@@ -1,0 +1,230 @@
+{
+ "date": "2026/11/29",
+ "updated": "2026-11-29T01:02:44Z",
+ "source": "companiesmarketcap.com",
+ "total": 11401,
+ "world": [
+  {
+   "rank": 1,
+   "name": "Apple",
+   "ja": "アップル",
+   "symbol": "AAPL",
+   "code": null,
+   "country": "米国",
+   "cap": 5210368901120,
+   "price": 358.54,
+   "prevRank": null
+  },
+  {
+   "rank": 2,
+   "name": "Microsoft",
+   "ja": "マイクロソフト",
+   "symbol": "MSFT",
+   "code": null,
+   "country": "米国",
+   "cap": 3660000002048,
+   "price": 492.85,
+   "prevRank": null
+  },
+  {
+   "rank": 3,
+   "name": "NVIDIA",
+   "ja": "エヌビディア",
+   "symbol": "NVDA",
+   "code": null,
+   "country": "米国",
+   "cap": 3633882071040,
+   "price": 150.49,
+   "prevRank": null
+  },
+  {
+   "rank": 4,
+   "name": "Alphabet (Google)",
+   "ja": "アルファベット(グーグル)",
+   "symbol": "GOOG",
+   "code": null,
+   "country": "米国",
+   "cap": 3349377187840,
+   "price": 272.44,
+   "prevRank": null
+  },
+  {
+   "rank": 5,
+   "name": "Amazon",
+   "ja": "アマゾン",
+   "symbol": "AMZN",
+   "code": null,
+   "country": "米国",
+   "cap": 2747834564608,
+   "price": 254.12,
+   "prevRank": null
+  },
+  {
+   "rank": 6,
+   "name": "TSMC",
+   "ja": "TSMC",
+   "symbol": "TSM",
+   "code": null,
+   "country": "台湾",
+   "cap": 1832588279808,
+   "price": 353.34,
+   "prevRank": null
+  },
+  {
+   "rank": 7,
+   "name": "SpaceX",
+   "ja": "スペースX",
+   "symbol": "SPCX",
+   "code": null,
+   "country": "米国",
+   "cap": 1814294298624,
+   "price": 133.59,
+   "prevRank": null
+  },
+  {
+   "rank": 8,
+   "name": "Saudi Aramco",
+   "ja": "サウジアラムコ",
+   "symbol": "2222.SR",
+   "code": null,
+   "country": "サウジアラビア",
+   "cap": 1701193540975,
+   "price": 7.03242,
+   "prevRank": null
+  },
+  {
+   "rank": 9,
+   "name": "Meta Platforms (Facebook)",
+   "ja": "メタ",
+   "symbol": "META",
+   "code": null,
+   "country": "米国",
+   "cap": 1607773454336,
+   "price": 628.96,
+   "prevRank": null
+  },
+  {
+   "rank": 10,
+   "name": "Tesla",
+   "ja": "テスラ",
+   "symbol": "TSLA",
+   "code": null,
+   "country": "米国",
+   "cap": 1581103185920,
+   "price": 400.0,
+   "prevRank": null
+  }
+ ],
+ "japan": [
+  {
+   "rank": 64,
+   "name": "Toyota",
+   "ja": "トヨタ自動車",
+   "symbol": "TM",
+   "code": "7203",
+   "country": "日本",
+   "cap": 252336783360,
+   "price": 215.01,
+   "prevRank": null
+  },
+  {
+   "rank": 73,
+   "name": "Mitsubishi UFJ Financial",
+   "ja": "三菱UFJフィナンシャル・グループ",
+   "symbol": "MUFG",
+   "code": "8306",
+   "country": "日本",
+   "cap": 225396064256,
+   "price": 20.02,
+   "prevRank": null
+  },
+  {
+   "rank": 117,
+   "name": "Fast Retailing",
+   "ja": "ファーストリテイリング",
+   "symbol": "9983.T",
+   "code": "9983",
+   "country": "日本",
+   "cap": 164119764462,
+   "price": 534.837,
+   "prevRank": null
+  },
+  {
+   "rank": 119,
+   "name": "Sony",
+   "ja": "ソニーグループ",
+   "symbol": "SONY",
+   "code": "6758",
+   "country": "日本",
+   "cap": 163016245248,
+   "price": 27.97,
+   "prevRank": null
+  },
+  {
+   "rank": 136,
+   "name": "Sumitomo Mitsui Financial Group",
+   "ja": "三井住友フィナンシャルグループ",
+   "symbol": "SMFG",
+   "code": "8316",
+   "country": "日本",
+   "cap": 145637654528,
+   "price": 23.05,
+   "prevRank": null
+  },
+  {
+   "rank": 138,
+   "name": "Recruit",
+   "ja": "リクルートHD",
+   "symbol": "6098.T",
+   "code": "6098",
+   "country": "日本",
+   "cap": 145197340330,
+   "price": 104.673,
+   "prevRank": null
+  },
+  {
+   "rank": 139,
+   "name": "Hitachi",
+   "ja": "日立製作所",
+   "symbol": "6501.T",
+   "code": "6501",
+   "country": "日本",
+   "cap": 143642918353,
+   "price": 32.3923,
+   "prevRank": null
+  },
+  {
+   "rank": 183,
+   "name": "Advantest",
+   "ja": "アドバンテスト",
+   "symbol": "6857.T",
+   "code": "6857",
+   "country": "日本",
+   "cap": 120324998194,
+   "price": 166.631,
+   "prevRank": null
+  },
+  {
+   "rank": 185,
+   "name": "Mitsubishi Corporation",
+   "ja": "三菱商事",
+   "symbol": "8058.T",
+   "code": "8058",
+   "country": "日本",
+   "cap": 118366167554,
+   "price": 32.3108,
+   "prevRank": null
+  },
+  {
+   "rank": 187,
+   "name": "Tokyo Electron",
+   "ja": "東京エレクトロン",
+   "symbol": "8035.T",
+   "code": "8035",
+   "country": "日本",
+   "cap": 116623264272,
+   "price": 51.5218,
+   "prevRank": null
+  }
+ ]
+}

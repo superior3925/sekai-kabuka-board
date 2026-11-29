@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#13284a"/>
+      <stop offset="1" stop-color="#070d19"/>
+    </linearGradient>
+    <linearGradient id="ln" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#2dd4bf"/>
+      <stop offset="1" stop-color="#5ee0f5"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <!-- 地球（経線・緯線） -->
+  <g fill="none" stroke="#5ee0f5" stroke-opacity=".28" stroke-width="10">
+    <circle cx="256" cy="256" r="150"/>
+    <ellipse cx="256" cy="256" rx="62" ry="150"/>
+    <path d="M106 256h300M128 181h256M128 331h256"/>
+  </g>
+  <!-- 子午線（中心の経線）を強調 -->
+  <path d="M256 106v300" stroke="#5ee0f5" stroke-opacity=".55" stroke-width="10" stroke-linecap="round"/>
+  <!-- 上昇する値動き -->
+  <path d="M112 336l84-72 56 44 132-128" fill="none" stroke="url(#ln)" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="384" cy="180" r="22" fill="#5ee0f5"/>
+</svg>
