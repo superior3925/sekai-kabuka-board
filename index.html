@@ -151,6 +151,8 @@ h1{font:600 18px/1 "Inter",var(--sans);letter-spacing:.32em;margin:0;margin-righ
 .rk .jpy{font:11px/1 var(--mono);color:var(--sub);white-space:nowrap}
 .rk .wr{font:600 11px/18px var(--mono);padding:0 6px;border-radius:4px;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);white-space:nowrap}
 .rk .wr.out{background:var(--surface-2);color:var(--faint)}
+/* PCで左右に並ぶときは、両方の表を同じ高さにして行を均等に広げる */
+@media(min-width:861px){.rk-box{display:flex;flex-direction:column}.rk{flex:1;display:grid;grid-auto-rows:1fr}}
 @media(max-width:860px){.rk-grid{grid-template-columns:minmax(0,1fr);gap:0}}
 
 /* 注記 */
