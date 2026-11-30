@@ -1,8 +1,8 @@
 {
- "date": "2026/11/29",
- "updated": "2026-11-29T01:02:44Z",
+ "date": "2026/11/30",
+ "updated": "2026-11-30T00:00:37Z",
  "source": "companiesmarketcap.com",
- "total": 11401,
+ "total": 11405,
  "world": [
   {
    "rank": 1,
@@ -13,7 +13,7 @@
    "country": "米国",
    "cap": 5210368901120,
    "price": 358.54,
-   "prevRank": null
+   "prevRank": 1
   },
   {
    "rank": 2,
@@ -24,7 +24,7 @@
    "country": "米国",
    "cap": 3660000002048,
    "price": 492.85,
-   "prevRank": null
+   "prevRank": 2
   },
   {
    "rank": 3,
@@ -35,7 +35,7 @@
    "country": "米国",
    "cap": 3633882071040,
    "price": 150.49,
-   "prevRank": null
+   "prevRank": 3
   },
   {
    "rank": 4,
@@ -46,7 +46,7 @@
    "country": "米国",
    "cap": 3349377187840,
    "price": 272.44,
-   "prevRank": null
+   "prevRank": 4
   },
   {
    "rank": 5,
@@ -57,7 +57,7 @@
    "country": "米国",
    "cap": 2747834564608,
    "price": 254.12,
-   "prevRank": null
+   "prevRank": 5
   },
   {
    "rank": 6,
@@ -68,7 +68,7 @@
    "country": "台湾",
    "cap": 1832588279808,
    "price": 353.34,
-   "prevRank": null
+   "prevRank": 6
   },
   {
    "rank": 7,
@@ -79,7 +79,7 @@
    "country": "米国",
    "cap": 1814294298624,
    "price": 133.59,
-   "prevRank": null
+   "prevRank": 7
   },
   {
    "rank": 8,
@@ -88,9 +88,9 @@
    "symbol": "2222.SR",
    "code": null,
    "country": "サウジアラビア",
-   "cap": 1701193540975,
-   "price": 7.03242,
-   "prevRank": null
+   "cap": 1707642316986,
+   "price": 7.05907,
+   "prevRank": 8
   },
   {
    "rank": 9,
@@ -101,7 +101,7 @@
    "country": "米国",
    "cap": 1607773454336,
    "price": 628.96,
-   "prevRank": null
+   "prevRank": 9
   },
   {
    "rank": 10,
@@ -112,7 +112,7 @@
    "country": "米国",
    "cap": 1581103185920,
    "price": 400.0,
-   "prevRank": null
+   "prevRank": 10
   }
  ],
  "japan": [
@@ -125,7 +125,7 @@
    "country": "日本",
    "cap": 252336783360,
    "price": 215.01,
-   "prevRank": null
+   "prevRank": 64
   },
   {
    "rank": 73,
@@ -136,7 +136,7 @@
    "country": "日本",
    "cap": 225396064256,
    "price": 20.02,
-   "prevRank": null
+   "prevRank": 73
   },
   {
    "rank": 117,
@@ -147,7 +147,7 @@
    "country": "日本",
    "cap": 164119764462,
    "price": 534.837,
-   "prevRank": null
+   "prevRank": 117
   },
   {
    "rank": 119,
@@ -158,7 +158,7 @@
    "country": "日本",
    "cap": 163016245248,
    "price": 27.97,
-   "prevRank": null
+   "prevRank": 119
   },
   {
    "rank": 136,
@@ -169,7 +169,7 @@
    "country": "日本",
    "cap": 145637654528,
    "price": 23.05,
-   "prevRank": null
+   "prevRank": 136
   },
   {
    "rank": 138,
@@ -180,7 +180,7 @@
    "country": "日本",
    "cap": 145197340330,
    "price": 104.673,
-   "prevRank": null
+   "prevRank": 138
   },
   {
    "rank": 139,
@@ -191,7 +191,7 @@
    "country": "日本",
    "cap": 143642918353,
    "price": 32.3923,
-   "prevRank": null
+   "prevRank": 139
   },
   {
    "rank": 183,
@@ -202,7 +202,7 @@
    "country": "日本",
    "cap": 120324998194,
    "price": 166.631,
-   "prevRank": null
+   "prevRank": 183
   },
   {
    "rank": 185,
@@ -213,7 +213,7 @@
    "country": "日本",
    "cap": 118366167554,
    "price": 32.3108,
-   "prevRank": null
+   "prevRank": 185
   },
   {
    "rank": 187,
@@ -224,7 +224,7 @@
    "country": "日本",
    "cap": 116623264272,
    "price": 51.5218,
-   "prevRank": null
+   "prevRank": 187
   }
  ]
 }
