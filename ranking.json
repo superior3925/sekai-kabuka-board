@@ -1,8 +1,8 @@
 {
- "date": "2026/12/06",
- "updated": "2026-12-05T23:13:08Z",
+ "date": "2026/12/07",
+ "updated": "2026-12-06T23:16:10Z",
  "source": "companiesmarketcap.com",
- "total": 11079,
+ "total": 11088,
  "world": [
   {
    "rank": 1,
@@ -88,8 +88,8 @@
    "symbol": "2222.SR",
    "code": null,
    "country": "サウジアラビア",
-   "cap": 1738912861353,
-   "price": 7.18834,
+   "cap": 1733895284636,
+   "price": 7.1676,
    "prevRank": 8
   },
   {
