@@ -1,8 +1,8 @@
 {
- "date": "2026/12/11",
- "updated": "2026-12-11T03:20:01Z",
+ "date": "2026/12/12",
+ "updated": "2026-12-12T10:59:25Z",
  "source": "companiesmarketcap.com",
- "total": 11124,
+ "total": 11101,
  "world": [
   {
    "rank": 1,
@@ -11,31 +11,31 @@
    "symbol": "AAPL",
    "code": null,
    "country": "米国",
-   "cap": 4961722695680,
-   "price": 341.43,
+   "cap": 4921323159552,
+   "price": 338.65,
    "prevRank": 1
   },
   {
    "rank": 2,
-   "name": "Alphabet (Google)",
-   "ja": "アルファベット(グーグル)",
-   "symbol": "GOOG",
-   "code": null,
-   "country": "米国",
-   "cap": 3298971877376,
-   "price": 268.34,
-   "prevRank": 2
-  },
-  {
-   "rank": 3,
    "name": "Microsoft",
    "ja": "マイクロソフト",
    "symbol": "MSFT",
    "code": null,
    "country": "米国",
-   "cap": 3279407546368,
-   "price": 441.6,
+   "cap": 3266857140224,
+   "price": 439.91,
    "prevRank": 3
+  },
+  {
+   "rank": 3,
+   "name": "Alphabet (Google)",
+   "ja": "アルファベット(グーグル)",
+   "symbol": "GOOG",
+   "code": null,
+   "country": "米国",
+   "cap": 3255450992640,
+   "price": 264.8,
+   "prevRank": 2
   },
   {
    "rank": 4,
@@ -44,8 +44,8 @@
    "symbol": "NVDA",
    "code": null,
    "country": "米国",
-   "cap": 3032138645504,
-   "price": 125.57,
+   "cap": 3060719943680,
+   "price": 127.53,
    "prevRank": 4
   },
   {
@@ -55,8 +55,8 @@
    "symbol": "AMZN",
    "code": null,
    "country": "米国",
-   "cap": 2702095155200,
-   "price": 249.89,
+   "cap": 2729127968768,
+   "price": 252.39,
    "prevRank": 5
   },
   {
@@ -66,53 +66,53 @@
    "symbol": "SPCX",
    "code": null,
    "country": "米国",
-   "cap": 1890755805184,
-   "price": 139.22,
+   "cap": 1965994803200,
+   "price": 144.76,
    "prevRank": 6
   },
   {
    "rank": 7,
-   "name": "Saudi Aramco",
-   "ja": "サウジアラムコ",
-   "symbol": "2222.SR",
-   "code": null,
-   "country": "サウジアラビア",
-   "cap": 1732375366028,
-   "price": 7.16132,
-   "prevRank": 8
-  },
-  {
-   "rank": 8,
-   "name": "TSMC",
-   "ja": "TSMC",
-   "symbol": "TSM",
-   "code": null,
-   "country": "台湾",
-   "cap": 1681765826560,
-   "price": 324.26,
-   "prevRank": 7
-  },
-  {
-   "rank": 9,
    "name": "Meta Platforms (Facebook)",
    "ja": "メタ",
    "symbol": "META",
    "code": null,
    "country": "米国",
-   "cap": 1659869724672,
-   "price": 649.34,
+   "cap": 1757006921728,
+   "price": 687.34,
    "prevRank": 9
   },
   {
+   "rank": 8,
+   "name": "Saudi Aramco",
+   "ja": "サウジアラムコ",
+   "symbol": "2222.SR",
+   "code": null,
+   "country": "サウジアラビア",
+   "cap": 1732513805847,
+   "price": 7.16189,
+   "prevRank": 7
+  },
+  {
+   "rank": 9,
+   "name": "TSMC",
+   "ja": "TSMC",
+   "symbol": "TSM",
+   "code": null,
+   "country": "台湾",
+   "cap": 1716567015424,
+   "price": 330.97,
+   "prevRank": 8
+  },
+  {
    "rank": 10,
-   "name": "Anthropic",
-   "ja": "アンソロピック",
-   "symbol": "ANT",
+   "name": "Broadcom",
+   "ja": "ブロードコム",
+   "symbol": "AVGO",
    "code": null,
    "country": "米国",
-   "cap": 1553203855360,
-   "price": 116.2,
-   "prevRank": 10
+   "cap": 1674589372416,
+   "price": 350.8,
+   "prevRank": null
   }
  ],
  "japan": [
@@ -123,108 +123,108 @@
    "symbol": "TM",
    "code": "7203",
    "country": "日本",
-   "cap": 242455019520,
-   "price": 206.59,
-   "prevRank": 68
+   "cap": 245799813120,
+   "price": 209.44,
+   "prevRank": 65
   },
   {
-   "rank": 77,
+   "rank": 78,
    "name": "Mitsubishi UFJ Financial",
    "ja": "三菱UFJフィナンシャル・グループ",
    "symbol": "MUFG",
    "code": "8306",
    "country": "日本",
-   "cap": 216978292736,
-   "price": 19.3,
-   "prevRank": 76
+   "cap": 213830434816,
+   "price": 19.02,
+   "prevRank": 77
   },
   {
-   "rank": 127,
+   "rank": 129,
    "name": "Sony",
    "ja": "ソニーグループ",
    "symbol": "SONY",
    "code": "6758",
    "country": "日本",
-   "cap": 147354353664,
-   "price": 25.34,
-   "prevRank": 128
+   "cap": 147645104128,
+   "price": 25.39,
+   "prevRank": 127
   },
   {
-   "rank": 128,
+   "rank": 131,
    "name": "Hitachi",
    "ja": "日立製作所",
    "symbol": "6501.T",
    "code": "6501",
    "country": "日本",
-   "cap": 146931994558,
-   "price": 33.134,
-   "prevRank": 122
+   "cap": 145785383601,
+   "price": 32.8755,
+   "prevRank": 128
   },
   {
-   "rank": 129,
+   "rank": 134,
    "name": "Fast Retailing",
    "ja": "ファーストリテイリング",
    "symbol": "9983.T",
    "code": "9983",
    "country": "日本",
-   "cap": 145804052966,
-   "price": 475.129,
-   "prevRank": 125
+   "cap": 143114674608,
+   "price": 466.366,
+   "prevRank": 129
   },
   {
-   "rank": 137,
+   "rank": 145,
    "name": "Recruit",
    "ja": "リクルートHD",
    "symbol": "6098.T",
    "code": "6098",
    "country": "日本",
-   "cap": 141543052786,
-   "price": 102.039,
-   "prevRank": 123
+   "cap": 138272918211,
+   "price": 99.6301,
+   "prevRank": 137
   },
   {
-   "rank": 142,
+   "rank": 146,
    "name": "Sumitomo Mitsui Financial Group",
    "ja": "三井住友フィナンシャルグループ",
    "symbol": "SMFG",
    "code": "8316",
    "country": "日本",
-   "cap": 139657478144,
-   "price": 22.16,
-   "prevRank": 137
+   "cap": 137262637056,
+   "price": 21.78,
+   "prevRank": 142
   },
   {
-   "rank": 181,
-   "name": "Mitsubishi Corporation",
-   "ja": "三菱商事",
-   "symbol": "8058.T",
-   "code": "8058",
-   "country": "日本",
-   "cap": 117436254423,
-   "price": 32.057,
-   "prevRank": 186
-  },
-  {
-   "rank": 183,
+   "rank": 180,
    "name": "SoftBank Group Corp.",
    "ja": "ソフトバンクグループ",
    "symbol": "9984.T",
    "code": "9984",
    "country": "日本",
-   "cap": 116380772550,
-   "price": 20.4202,
+   "cap": 117166354600,
+   "price": 20.558,
+   "prevRank": 183
+  },
+  {
+   "rank": 183,
+   "name": "Mitsubishi Corporation",
+   "ja": "三菱商事",
+   "symbol": "8058.T",
+   "code": "8058",
+   "country": "日本",
+   "cap": 116871019700,
+   "price": 31.9027,
    "prevRank": 181
   },
   {
-   "rank": 186,
+   "rank": 188,
    "name": "Advantest",
    "ja": "アドバンテスト",
    "symbol": "6857.T",
    "code": "6857",
    "country": "日本",
-   "cap": 115273081256,
-   "price": 159.635,
-   "prevRank": 183
+   "cap": 114089162186,
+   "price": 157.995,
+   "prevRank": 186
   }
  ]
 }
