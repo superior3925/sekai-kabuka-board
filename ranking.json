@@ -1,6 +1,6 @@
 {
- "date": "2026/12/19",
- "updated": "2026-12-18T23:36:23Z",
+ "date": "2026/12/20",
+ "updated": "2026-12-19T22:57:23Z",
  "source": "companiesmarketcap.com",
  "total": 11101,
  "world": [
@@ -79,7 +79,7 @@
    "country": "米国",
    "cap": 2072765399040,
    "price": 155.07,
-   "prevRank": 9
+   "prevRank": 7
   },
   {
    "rank": 8,
@@ -90,7 +90,7 @@
    "country": "米国",
    "cap": 1870773878784,
    "price": 391.05,
-   "prevRank": 7
+   "prevRank": 8
   },
   {
    "rank": 9,
@@ -101,7 +101,7 @@
    "country": "台湾",
    "cap": 1841509040128,
    "price": 355.06,
-   "prevRank": 8
+   "prevRank": 9
   },
   {
    "rank": 10,
@@ -147,7 +147,7 @@
    "country": "日本",
    "cap": 155822843993,
    "price": 35.202,
-   "prevRank": 119
+   "prevRank": 122
   },
   {
    "rank": 126,
@@ -158,7 +158,7 @@
    "country": "日本",
    "cap": 149139078760,
    "price": 26.1679,
-   "prevRank": 123
+   "prevRank": 126
   },
   {
    "rank": 128,
@@ -169,7 +169,7 @@
    "country": "日本",
    "cap": 148193427456,
    "price": 25.47,
-   "prevRank": 131
+   "prevRank": 128
   },
   {
    "rank": 133,
@@ -180,7 +180,7 @@
    "country": "日本",
    "cap": 145356574920,
    "price": 473.671,
-   "prevRank": 134
+   "prevRank": 133
   },
   {
    "rank": 139,
@@ -191,7 +191,7 @@
    "country": "日本",
    "cap": 142556297604,
    "price": 102.716,
-   "prevRank": 132
+   "prevRank": 139
   },
   {
    "rank": 150,
@@ -202,7 +202,7 @@
    "country": "日本",
    "cap": 136596774912,
    "price": 21.67,
-   "prevRank": 148
+   "prevRank": 150
   },
   {
    "rank": 162,
@@ -213,7 +213,7 @@
    "country": "日本",
    "cap": 129998209931,
    "price": 181.208,
-   "prevRank": 154
+   "prevRank": 162
   },
   {
    "rank": 183,
@@ -224,7 +224,7 @@
    "country": "日本",
    "cap": 120190880781,
    "price": 53.2517,
-   "prevRank": 172
+   "prevRank": 183
   }
  ]
 }
