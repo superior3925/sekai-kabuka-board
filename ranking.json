@@ -1,6 +1,6 @@
 {
- "date": "2026/12/25",
- "updated": "2026-12-24T22:46:04Z",
+ "date": "2026/12/26",
+ "updated": "2026-12-25T22:45:43Z",
  "source": "companiesmarketcap.com",
  "total": 11101,
  "world": [
@@ -125,7 +125,7 @@
    "country": "日本",
    "cap": 259801530368,
    "price": 221.43,
-   "prevRank": 63
+   "prevRank": 64
   },
   {
    "rank": 81,
@@ -139,14 +139,14 @@
    "prevRank": 81
   },
   {
-   "rank": 123,
+   "rank": 122,
    "name": "Hitachi",
    "ja": "日立製作所",
    "symbol": "6501.T",
    "code": "6501",
    "country": "日本",
-   "cap": 160674935454,
-   "price": 36.2982,
+   "cap": 161330335936,
+   "price": 36.4462,
    "prevRank": 123
   },
   {
@@ -156,8 +156,8 @@
    "symbol": "9984.T",
    "code": "9984",
    "country": "日本",
-   "cap": 159001464881,
-   "price": 27.8984,
+   "cap": 156361070855,
+   "price": 27.4351,
    "prevRank": 124
   },
   {
@@ -172,15 +172,15 @@
    "prevRank": 126
   },
   {
-   "rank": 141,
+   "rank": 138,
    "name": "Fast Retailing",
    "ja": "ファーストリテイリング",
    "symbol": "9983.T",
    "code": "9983",
    "country": "日本",
-   "cap": 144140477832,
-   "price": 469.708,
-   "prevRank": 139
+   "cap": 144939317656,
+   "price": 472.311,
+   "prevRank": 141
   },
   {
    "rank": 147,
@@ -189,9 +189,9 @@
    "symbol": "6098.T",
    "code": "6098",
    "country": "日本",
-   "cap": 139635763274,
-   "price": 100.612,
-   "prevRank": 145
+   "cap": 140373151623,
+   "price": 101.143,
+   "prevRank": 147
   },
   {
    "rank": 148,
@@ -205,25 +205,25 @@
    "prevRank": 148
   },
   {
-   "rank": 184,
+   "rank": 186,
    "name": "Advantest",
    "ja": "アドバンテスト",
    "symbol": "6857.T",
    "code": "6857",
    "country": "日本",
-   "cap": 120630534163,
-   "price": 168.15,
+   "cap": 118051483512,
+   "price": 164.555,
    "prevRank": 184
   },
   {
-   "rank": 187,
+   "rank": 188,
    "name": "Keyence",
    "ja": "キーエンス",
    "symbol": "6861.T",
    "code": "6861",
    "country": "日本",
-   "cap": 117578900687,
-   "price": 96.6901,
+   "cap": 116342862004,
+   "price": 95.6737,
    "prevRank": 187
   }
  ]
