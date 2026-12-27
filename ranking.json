@@ -1,6 +1,6 @@
 {
- "date": "2026/12/26",
- "updated": "2026-12-25T22:45:43Z",
+ "date": "2026/12/27",
+ "updated": "2026-12-27T00:37:05Z",
  "source": "companiesmarketcap.com",
  "total": 11101,
  "world": [
@@ -147,7 +147,7 @@
    "country": "日本",
    "cap": 161330335936,
    "price": 36.4462,
-   "prevRank": 123
+   "prevRank": 122
   },
   {
    "rank": 124,
@@ -180,7 +180,7 @@
    "country": "日本",
    "cap": 144939317656,
    "price": 472.311,
-   "prevRank": 141
+   "prevRank": 138
   },
   {
    "rank": 147,
@@ -213,7 +213,7 @@
    "country": "日本",
    "cap": 118051483512,
    "price": 164.555,
-   "prevRank": 184
+   "prevRank": 186
   },
   {
    "rank": 188,
@@ -224,7 +224,7 @@
    "country": "日本",
    "cap": 116342862004,
    "price": 95.6737,
-   "prevRank": 187
+   "prevRank": 188
   }
  ]
 }
