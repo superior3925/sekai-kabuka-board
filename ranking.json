@@ -1,6 +1,6 @@
 {
- "date": "2027/01/01",
- "updated": "2027-01-01T00:19:12Z",
+ "date": "2027/01/02",
+ "updated": "2027-01-01T22:40:29Z",
  "source": "companiesmarketcap.com",
  "total": 11101,
  "world": [
@@ -24,7 +24,7 @@
    "country": "米国",
    "cap": 3413797765120,
    "price": 277.68,
-   "prevRank": 3
+   "prevRank": 2
   },
   {
    "rank": 3,
@@ -35,7 +35,7 @@
    "country": "米国",
    "cap": 3396072898560,
    "price": 457.31,
-   "prevRank": 2
+   "prevRank": 3
   },
   {
    "rank": 4,
@@ -105,14 +105,14 @@
   },
   {
    "rank": 10,
-   "name": "TSMC",
-   "ja": "TSMC",
-   "symbol": "TSM",
+   "name": "Saudi Aramco",
+   "ja": "サウジアラムコ",
+   "symbol": "2222.SR",
    "code": null,
-   "country": "台湾",
-   "cap": 1758681104384,
-   "price": 339.09,
-   "prevRank": 10
+   "country": "サウジアラビア",
+   "cap": 1760801981505,
+   "price": 7.27883,
+   "prevRank": null
   }
  ],
  "japan": [
@@ -125,7 +125,7 @@
    "country": "日本",
    "cap": 260740169728,
    "price": 222.23,
-   "prevRank": 61
+   "prevRank": 59
   },
   {
    "rank": 81,
@@ -136,18 +136,18 @@
    "country": "日本",
    "cap": 211132186624,
    "price": 18.78,
-   "prevRank": 82
+   "prevRank": 81
   },
   {
-   "rank": 120,
+   "rank": 118,
    "name": "Hitachi",
    "ja": "日立製作所",
    "symbol": "6501.T",
    "code": "6501",
    "country": "日本",
-   "cap": 163255183847,
-   "price": 36.8811,
-   "prevRank": 118
+   "cap": 163608700609,
+   "price": 36.9609,
+   "prevRank": 120
   },
   {
    "rank": 126,
@@ -156,8 +156,8 @@
    "symbol": "9984.T",
    "code": "9984",
    "country": "日本",
-   "cap": 153484055554,
-   "price": 26.9303,
+   "cap": 153816413676,
+   "price": 26.9886,
    "prevRank": 126
   },
   {
@@ -178,9 +178,9 @@
    "symbol": "9983.T",
    "code": "9983",
    "country": "日本",
-   "cap": 144109553200,
-   "price": 469.608,
-   "prevRank": 141
+   "cap": 144421611546,
+   "price": 470.624,
+   "prevRank": 140
   },
   {
    "rank": 143,
@@ -189,9 +189,9 @@
    "symbol": "6098.T",
    "code": "6098",
    "country": "日本",
-   "cap": 141851660042,
-   "price": 102.209,
-   "prevRank": 142
+   "cap": 142158829091,
+   "price": 102.43,
+   "prevRank": 143
   },
   {
    "rank": 150,
@@ -202,7 +202,7 @@
    "country": "日本",
    "cap": 137416220672,
    "price": 21.8,
-   "prevRank": 149
+   "prevRank": 150
   },
   {
    "rank": 182,
@@ -211,9 +211,9 @@
    "symbol": "6857.T",
    "code": "6857",
    "country": "日本",
-   "cap": 119829155686,
-   "price": 167.033,
-   "prevRank": 184
+   "cap": 120088636666,
+   "price": 167.395,
+   "prevRank": 182
   },
   {
    "rank": 186,
@@ -222,9 +222,9 @@
    "symbol": "8058.T",
    "code": "8058",
    "country": "日本",
-   "cap": 118601673778,
-   "price": 32.4305,
-   "prevRank": 187
+   "cap": 118858496739,
+   "price": 32.5008,
+   "prevRank": 186
   }
  ]
 }
